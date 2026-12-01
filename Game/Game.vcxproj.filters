@@ -86,7 +86,7 @@
     <ClCompile Include="GameManager.cpp">
       <Filter>Objects\GameManager</Filter>
     </ClCompile>
-    <ClCompile Include="main.cpp">
+    <ClCompile Include="Main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
