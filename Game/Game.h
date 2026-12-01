@@ -2,11 +2,9 @@
 
 #include "BaseGame.h"
 
-class MyGame : public engine::BaseGame
+class Game : public engine::BaseGame
 {
 public:
 
 	void SetupScenes() override;
 };
-
-int main(void);

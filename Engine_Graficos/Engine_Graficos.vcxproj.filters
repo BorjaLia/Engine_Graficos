@@ -97,9 +97,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\Main.cpp">
-      <Filter>Core</Filter>
-    </ClCompile>
     <ClCompile Include="..\src\BaseGame.cpp">
       <Filter>BaseGame</Filter>
     </ClCompile>

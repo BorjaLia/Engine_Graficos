@@ -30,7 +30,6 @@
     <ClCompile Include="..\src\GameTime.cpp" />
     <ClCompile Include="..\src\GLFunctions.cpp" />
     <ClCompile Include="..\src\Input.cpp" />
-    <ClCompile Include="..\src\Main.cpp" />
     <ClCompile Include="..\src\Material.cpp" />
     <ClCompile Include="..\src\MathConversion.cpp" />
     <ClCompile Include="..\src\Renderer.cpp" />
