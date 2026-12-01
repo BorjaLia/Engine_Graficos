@@ -40,12 +40,11 @@ namespace engine
 		Input* input = Input::Get();
 		SceneManager* sceneManager = SceneManager::Get();
 
+		CollisionManager* collisions = CollisionManager::Get();
+
 		Scene* currentScene = nullptr;
 
 		std::vector<Entity*> entities;
 
-	protected:
-
-		CollisionManager* collisions = CollisionManager::Get();
 	};
 }
