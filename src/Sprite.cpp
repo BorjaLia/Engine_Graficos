@@ -31,7 +31,7 @@ engine::Sprite::Sprite()
 
 	SetIndex({ 0,1,2,2,3,0 });
 
-	material = new engine::Material("../res/shaders/VertexTexture.shader", "../res/shaders/FragmentTexture.shader");
+	SetMaterial(engine::Material::DefaultTextureMaterial());
 }
 
 engine::Sprite::~Sprite(void)
@@ -72,7 +72,6 @@ void engine::Sprite::SetTextureCoordinates(math::UVCoords uv1, math::UVCoords uv
 void engine::Sprite::SetTexture(engine::Texture& texture)
 {
 	this->texture = &texture;
-	material->SetTexture(this->texture);
 }
 
 void engine::Sprite::SetAnimation(Animation* animation)
@@ -83,7 +82,7 @@ void engine::Sprite::SetAnimation(Animation* animation)
 
 void engine::Sprite::Start()
 {
-	material->SetTexture(texture);
+
 }
 
 void engine::Sprite::Update()
@@ -106,4 +105,14 @@ void engine::Sprite::Update()
 
 		previousFrame = currentFrame;
 	}
+}
+
+void engine::Sprite::Draw()
+{
+	if (material)
+	{
+		material->SetTexture(texture);
+	}
+
+	Entity2D::Draw();
 }

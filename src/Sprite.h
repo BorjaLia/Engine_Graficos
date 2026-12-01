@@ -44,6 +44,7 @@ namespace engine
 
 		void Start() override;
 		void Update() override;
+		void Draw() override;
 
 	private:
 		Texture* texture = nullptr;

@@ -17,6 +17,12 @@ namespace engine
 		//m_Texture should be handled by a Resource Manager.
 	}
 
+	Material& Material::DefaultTextureMaterial()
+	{
+		static Material defaultMaterial("../res/shaders/VertexTexture.shader", "../res/shaders/FragmentTexture.shader");
+		return defaultMaterial;
+	}
+
 	void Material::SetTexture(Texture* texture)
 	{
 		m_Texture = texture;

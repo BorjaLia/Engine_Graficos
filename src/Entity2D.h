@@ -35,13 +35,15 @@ namespace engine
 
 		void UpdateBufferData();
 
-		Material* GetMaterial() const { return material; }
-		inline Bounds GetBounds() { return AABB; }
+		void SetBounds(Bounds bounds) { AABB = bounds; }
+		Bounds GetBounds() const { return AABB; }
 
 		void SetPosition(math::Vector3 position) override;
 		void SetRotation(math::Vector3 rotation) override;
 		void SetScale(math::Vector3 scale) override;
-		inline void setBounds(Bounds bounds) { AABB = bounds; }
+
+		void SetMaterial(Material& material);
+		Material* GetMaterial() const { return material; }
 
 		void UpdateTransform();
 

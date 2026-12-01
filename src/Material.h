@@ -20,6 +20,8 @@ namespace engine
 		Material(const std::string& vertexPath, const std::string& fragmentPath);
 		~Material();
 
+		static Material& DefaultTextureMaterial();
+
 		void SetTexture(Texture* texture);
 		void SetTint(utils::Color color);
 
