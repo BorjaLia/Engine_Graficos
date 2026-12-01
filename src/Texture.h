@@ -13,12 +13,15 @@ namespace engine
 		Texture(const std::string path);
 		~Texture();
 
+		static Texture& NoTexture();
+
 		void Bind(unsigned int slot = 0) const;
 		void Unbind();
 
 		inline math::Vector2 GetSize() { return size; };
 
 	private:
+		Texture();
 
 		unsigned int rendererId;
 		std::string filePath = "";

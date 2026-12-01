@@ -29,9 +29,7 @@ engine::Texture::Texture(const std::string path) : filePath(path), localBuffer(n
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, size.x, size.y, 0, GL_RGBA, GL_UNSIGNED_BYTE, localBuffer);
 	glBindTexture(GL_TEXTURE_2D, 0);
 
-//glTexImage1D(GL_TEXTURE_2D, 0, GL_RGBA8, size.x, 0, GL_RGBA, GL_UNSIGNED_BYTE, localBuffer);
-
-	if (localBuffer) // removes local data 
+	if (localBuffer)
 	{
 		stbi_image_free(localBuffer);
 	}
@@ -39,7 +37,33 @@ engine::Texture::Texture(const std::string path) : filePath(path), localBuffer(n
 
 engine::Texture::~Texture()
 {
-	///*GLCall(*/glDeleteTextures(1, (GLuint)rendererId);
+
+}
+
+engine::Texture& engine::Texture::NoTexture()
+{
+	static Texture noTexture;
+	return noTexture;
+}
+
+engine::Texture::Texture() : filePath("NoTexture"), localBuffer(nullptr), size(math::Vector2(2.0f, 2.0f)), BPP(4)
+{
+	const unsigned char pixels[] =
+	{
+		255,   0, 255, 255,     0,   0,   0, 255,
+		  0,   0,   0, 255,   255,   0, 255, 255
+	};
+
+	glGenTextures(1, &rendererId);
+	glBindTexture(GL_TEXTURE_2D, rendererId);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 2, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void engine::Texture::Bind(unsigned int slot) const
@@ -50,5 +74,5 @@ void engine::Texture::Bind(unsigned int slot) const
 
 void engine::Texture::Unbind()
 {
-	/*GLCall(*/glBindTexture(GL_TEXTURE_2D, 0);
+	glBindTexture(GL_TEXTURE_2D, 0);
 }
