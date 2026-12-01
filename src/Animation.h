@@ -1,37 +1,34 @@
-#ifndef ANIMATION_H
-#define ANIMATION_H
-
+#include "Core.h"
 #include "GameTime.h"
 #include "Frame.h"
 #include "Rect.h"
-#include <vector>
 
-#define DllExport __declspec( dllexport )
+#include <vector>
 
 namespace engine
 {
 	/// The class responsible of holding the frames of an animation
 	/// @ingroup Sprite
-	
-	class Animation
+
+	class ENGINE_API  Animation
 	{
 	public:
-		DllExport Animation(float length, std::string name = "NULL");
-		DllExport ~Animation();
+		Animation(float length, std::string name = "NULL");
+		~Animation();
 
-		DllExport void SetName(std::string newName);
-		DllExport void SetLength(float lenght);
-		DllExport void SetSpeed(float speed);
+		void SetName(std::string newName);
+		void SetLength(float lenght);
+		void SetSpeed(float speed);
 
-		DllExport void Update();
+		void Update();
 
-		DllExport void AddFrame(math::Rect rect, math::Vector2 textureSize);
-		DllExport void AddFrames(math::Rect rect,math::Vector2 textureSize, int framesAmount);
-		DllExport void AddFrames(math::Rect rect,math::Vector2 textureSize, math::Vector2 framesAmount);
+		void AddFrame(math::Rect rect, math::Vector2 textureSize);
+		void AddFrames(math::Rect rect, math::Vector2 textureSize, int framesAmount);
+		void AddFrames(math::Rect rect, math::Vector2 textureSize, math::Vector2 framesAmount);
 
-		DllExport int CurrentFrame();
+		int CurrentFrame();
 
-		DllExport std::vector<Frame>& GetFrames();
+		std::vector<Frame>& GetFrames();
 
 	private:
 
@@ -48,5 +45,4 @@ namespace engine
 
 		std::vector<Frame> frames;
 	};
-#endif
 }
