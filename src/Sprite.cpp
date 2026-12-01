@@ -1,6 +1,10 @@
 #include "Sprite.h"
 
-engine::Sprite::Sprite() : texture(new engine::Texture("res/assets/spritesheet.png"))
+engine::Sprite::Sprite()
+	: animation(nullptr),
+	currentFrame(0),
+	previousFrame(-1),
+	texture(&engine::Texture::NoTexture())
 {
 	const int vertexAmount = 4;
 	math::Vertex vertices[vertexAmount];
@@ -74,7 +78,7 @@ void engine::Sprite::SetTexture(engine::Texture& texture)
 void engine::Sprite::SetAnimation(Animation* animation)
 {
 	this->animation = animation;
-	previousFrame = std::numeric_limits<unsigned int>::max_digits10;
+	previousFrame = -1;
 }
 
 void engine::Sprite::Start()

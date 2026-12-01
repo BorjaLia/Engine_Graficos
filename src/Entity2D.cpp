@@ -87,7 +87,3 @@ void engine::Entity2D::UpdateTransform()
 
 	trs = glm::scale(trs, glm::vec3(scale.x, scale.y, scale.z));
 }
-
-
-
-

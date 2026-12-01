@@ -18,7 +18,7 @@ namespace engine
 		void Bind(unsigned int slot = 0) const;
 		void Unbind();
 
-		inline math::Vector2 GetSize() { return size; };
+		inline math::Vector2 GetSize() const { return size; };
 
 	private:
 		Texture();
