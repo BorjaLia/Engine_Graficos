@@ -50,8 +50,6 @@ void engine::BaseGame::Run()
 
 void engine::BaseGame::Initialize()
 {
-
-
 	window.Initialize();
 	input->Initialize(window);
 	renderer->Initialize(window);
@@ -69,9 +67,9 @@ void engine::BaseGame::Initialize()
 
 void engine::BaseGame::Shutdown()
 {
-
 	sceneManager->Shutdown();
 	input->Shutdown();
+	renderer->Shutdown();
 	window.Shutdown();
 }
 
