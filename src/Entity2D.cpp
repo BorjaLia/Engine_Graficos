@@ -13,7 +13,7 @@ engine::Entity2D::Entity2D()
 
 engine::Entity2D::~Entity2D()
 {
-	delete material;
+
 }
 
 void engine::Entity2D::Initialize()
@@ -74,6 +74,11 @@ void engine::Entity2D::SetScale(math::Vector3 scale)
 	this->scale = scale;
 	UpdateTransform();
 	UpdateBounds();
+}
+
+void engine::Entity2D::SetMaterial(Material& material)
+{
+	this->material = &material;
 }
 
 void engine::Entity2D::OnCollision(Entity2D* other)

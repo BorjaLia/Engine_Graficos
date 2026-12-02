@@ -18,14 +18,11 @@ void GameplayScene::Setup()
 	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
 	player->SetTexture(playerTex);
 	
+	player->SetBounds(engine::Bounds(player->GetScale()));
+
 	engine::Animation idleAnim = engine::Animation(0.5f);
 
 	idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
-	player->SetBounds(engine::Bounds(player->GetScale()));
-
-	engine::Animation* idleAnim = new engine::Animation(0.5f);
-
-	idleAnim->AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
 
 	player->AddAnimation(idleAnim);
 
@@ -46,7 +43,7 @@ void GameplayScene::Setup()
 	enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
 	enemy->SetBounds(engine::Bounds(enemy->GetScale()));
 
-	engine::Texture* enemyTex = new engine::Texture("res/assets/images.png");
+	engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
 
-	enemy->SetTexture(*enemyTex);
+	enemy->SetTexture(enemyTex);
 }
