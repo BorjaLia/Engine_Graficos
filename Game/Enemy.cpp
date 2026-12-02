@@ -24,5 +24,7 @@ void Enemy::Update()
 void Enemy::OnCollision(engine::Entity2D* other)
 {
 	std::cout << "Enemy collided with something" << std::endl;
-	this->dir = (this->GetPosition() - other->GetPosition()) * 20.0f;
+
+	math::Vector2 newDir(this->GetPosition() - other->GetPosition());
+	this->dir = newDir;
 }

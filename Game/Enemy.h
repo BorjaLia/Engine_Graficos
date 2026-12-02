@@ -17,5 +17,5 @@ private:
 
 	math::Vector3 dir;
 
-	float pushForce;
+	float pushForce = 10.0f;
 };

@@ -8,13 +8,13 @@
 
 void GameplayScene::Setup()
 {
-	//GameManager* manager = CreateEntity<GameManager>();
+	GameManager* manager = CreateEntity<GameManager>();
 
 	Player* player = CreateEntity<Player>();
 
 	player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
 	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	player->SetBounds(engine::Bounds(player->GetScale()));
+	player->SetBounds(engine::Bounds(player->GetScale() * 2.0f));
 
 	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
 	player->SetTexture(playerTex);
@@ -41,7 +41,7 @@ void GameplayScene::Setup()
 
 	enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
 	enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	enemy->SetBounds(engine::Bounds(enemy->GetScale()));
+	enemy->SetBounds(engine::Bounds(enemy->GetScale() * 2.0f));
 
 	engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
 

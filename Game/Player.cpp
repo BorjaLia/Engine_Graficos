@@ -79,7 +79,6 @@ void Player::Update()
 		Move();
 	}
 
-
 	UpdateVisuals();
 }
 
@@ -87,11 +86,8 @@ void Player::OnCollision(engine::Entity2D* other)
 {
 	std::cout << "Player collided with something" << std::endl;
 
-	std::cout << "Enemy collided with something" << std::endl;
-	math::Vector3 pushDir = (this->GetPosition() - other->GetPosition());
-	pushDir.normalize();
-
-	this->dir += pushDir * 20.0f;
+	math::Vector2 newDir(this->GetPosition() - other->GetPosition());
+	this->dir = newDir;
 }
 
 void Player::AddAnimation(const engine::Animation& animation)
