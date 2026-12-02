@@ -50,8 +50,6 @@ void engine::BaseGame::Run()
 
 void engine::BaseGame::Initialize()
 {
-
-
 	window.Initialize();
 	input->Initialize(window);
 	renderer->Initialize(window);

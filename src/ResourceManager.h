@@ -7,6 +7,11 @@
 
 namespace engine
 {
+	/// The class that manages the resources
+	///
+	/// has a dictionary for each resource
+	/// @ingroup Resources
+
 	class Texture;
 	class Shader;
 	class Material;

@@ -1,5 +1,6 @@
 #include "ResourceManager.h"
 
+#include "File.h"
 #include "Texture.h"
 #include "Shader.h"
 #include "Material.h"
@@ -65,26 +66,31 @@ namespace engine
 
 	Texture& ResourceManager::GetTexture(const std::string& path)
 	{
-		auto it = textures.find(path);
+		const std::string absPath = File::GetAbsolutePath(path);
+
+		auto it = textures.find(absPath);
+
 		if (it != textures.end())
 		{
 			return *it->second;
 		}
 
-		Texture* texture = new Texture(path);
+		Texture* texture = new Texture(absPath);
 		if (!texture->IsValid())
 		{
 			delete texture;
 			return GetNoTexture();
 		}
 
-		textures[path] = texture;
+		textures[absPath] = texture;
 		return *texture;
 	}
 
 	Shader& ResourceManager::GetShader(const std::string& vertexPath, const std::string& fragmentPath)
 	{
-		const std::string key = vertexPath + "|" + fragmentPath;
+		const std::string absVertexPath = File::GetAbsolutePath(vertexPath);
+		const std::string absFragmentPath = File::GetAbsolutePath(fragmentPath);
+		const std::string key = absVertexPath + "|" + absFragmentPath;
 
 		auto it = shaders.find(key);
 		if (it != shaders.end())
@@ -92,14 +98,15 @@ namespace engine
 			return *it->second;
 		}
 
-		Shader* shader = new Shader(vertexPath, fragmentPath);
+		Shader* shader = new Shader(absVertexPath, absFragmentPath);
 		shaders[key] = shader;
 		return *shader;
 	}
 
 	Material& ResourceManager::GetMaterial(const std::string& vertexPath, const std::string& fragmentPath)
 	{
-		return GetMaterial(vertexPath + "|" + fragmentPath, vertexPath, fragmentPath);
+		const std::string key = File::GetAbsolutePath(vertexPath) + "|" + File::GetAbsolutePath(fragmentPath);
+		return GetMaterial(key, vertexPath, fragmentPath);
 	}
 
 	Material& ResourceManager::GetMaterial(const std::string& name, const std::string& vertexPath, const std::string& fragmentPath)
