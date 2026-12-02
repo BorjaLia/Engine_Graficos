@@ -64,5 +64,4 @@ void GameScene::Setup()
 	activated.AddFrame(Rect(Vector2(123, 0), Vector2(125, 114)), Vector2(250, 114));
 
 	chozo->AddAnimation(activated);
-
 }
