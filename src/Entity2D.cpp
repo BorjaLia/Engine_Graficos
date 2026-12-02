@@ -8,12 +8,12 @@ engine::Entity2D::Entity2D()
 	vbo = 0;
 	ibo = 0;
 	vao = 0;
-	trs = glm::mat4(1.0f);
+	trs = 0;
 }
 
 engine::Entity2D::~Entity2D()
 {
-
+	delete material;
 }
 
 void engine::Entity2D::Initialize()
@@ -23,7 +23,6 @@ void engine::Entity2D::Initialize()
 
 void engine::Entity2D::Draw()
 {
-	if (!material) return;
 	Renderer::Get()->Draw(vao, ibo, trs, material);
 }
 
@@ -74,11 +73,11 @@ void engine::Entity2D::SetScale(math::Vector3 scale)
 {
 	this->scale = scale;
 	UpdateTransform();
+	UpdateBounds();
 }
 
-void engine::Entity2D::SetMaterial(Material& material)
+void engine::Entity2D::OnCollision(Entity2D* other)
 {
-	this->material = &material;
 }
 
 void engine::Entity2D::UpdateTransform()
@@ -92,4 +91,13 @@ void engine::Entity2D::UpdateTransform()
 	trs = glm::rotate(trs, glm::radians(rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
 
 	trs = glm::scale(trs, glm::vec3(scale.x, scale.y, scale.z));
+}
+
+void engine::Entity2D::UpdateBounds()
+{
+	math::Vector2 scale = this->GetScale();
+	math::Vector2 halfSize(std::abs(scale.x) * 0.5f, std::abs(scale.y) * 0.5f);
+
+	this->AABB.min = -halfSize;
+	this->AABB.max = halfSize;
 }

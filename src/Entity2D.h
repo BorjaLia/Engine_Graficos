@@ -45,7 +45,10 @@ namespace engine
 		void SetMaterial(Material& material);
 		Material* GetMaterial() const { return material; }
 
+		virtual void OnCollision(Entity2D* other);
+
 		void UpdateTransform();
+		void UpdateBounds();
 
 		virtual void Draw() override;
 

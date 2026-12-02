@@ -28,7 +28,7 @@ void Button::Update()
 {
 	Sprite::Update();
 
-	bool isMouseOver = engine::CollisionManager::Get()->IsPointInAABB(this->GetPosition(), this->AABB, input->GetMouseWorldPosition());
+	bool isMouseOver = engine::CollisionManager::Get()->IsPointInEntity(*this,input->GetMouseWorldPosition());
 	bool isClicking = input->IsMouseButtonPressed(engine::MouseCode::ButtonLeft);
 
 	switch (currentState)
@@ -111,13 +111,4 @@ void Button::ChangeState(State newState)
 	}
 
 	UpdateBounds();
-}
-
-void Button::UpdateBounds()
-{
-	math::Vector2 scale = this->GetScale();
-	math::Vector2 halfSize(std::abs(scale.x) * 0.5f, std::abs(scale.y) * 0.5f);
-
-	this->AABB.min = -halfSize;
-	this->AABB.max = halfSize;
 }

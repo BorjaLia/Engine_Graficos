@@ -1,6 +1,8 @@
 #pragma once
 #include "Core.h"
-#include <Entity2D.h>
+#include "Entity2D.h"
+
+#include <vector>
 
 namespace engine
 {
@@ -9,7 +11,6 @@ namespace engine
 	protected:
 
 		CollisionManager() {}
-
 		static CollisionManager* instance;
 
 	public:
@@ -19,8 +20,16 @@ namespace engine
 
 		static CollisionManager* Get();
 
-		bool IsCollidingAABB(Entity2D& a, Entity2D& b);
-		bool IsPointInAABB(Entity2D& entity, math::Vector2 point);
-		bool IsPointInAABB(math::Vector2 pos, Bounds bounds, math::Vector2 point);
+		void Initialize(std::vector<Entity*>* entities);
+		void Update();
+
+		void SetEntities(std::vector<Entity*>* entities);
+
+		bool IsCollidingEntity(Entity2D& a, Entity2D& b);
+		bool IsCollidingAABB(Bounds& a, Bounds& b);
+		bool IsPointInEntity(Entity2D& entity, math::Vector2 point);
+		bool IsPointInAABB(Bounds bounds, math::Vector2 point);
+	
+		std::vector<Entity2D*>* entities = new std::vector<Entity2D*>();
 	};
 }

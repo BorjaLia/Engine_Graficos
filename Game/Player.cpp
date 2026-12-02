@@ -86,6 +86,17 @@ void Player::Update()
 	UpdateVisuals();
 }
 
+void Player::OnCollision(engine::Entity2D* other)
+{
+	std::cout << "Player collided with something" << std::endl;
+
+	std::cout << "Enemy collided with something" << std::endl;
+	math::Vector3 pushDir = (this->GetPosition() - other->GetPosition());
+	pushDir.normalize();
+
+	this->dir += pushDir * 20.0f;
+}
+
 void Player::AddAnimation(engine::Animation* animation)
 {
 	animations.push_back(animation);
@@ -113,12 +124,12 @@ void Player::UpdateVisuals()
 
 	if (isMoving && !wasMoving)
 	{
-		std::cout << "Changed anim!" << std::endl;
+		//std::cout << "Changed anim!" << std::endl;
 		SetAnimation(animations[1]);
 	}
 	else if (!isMoving && wasMoving)
 	{
-		std::cout << "Changed anim!" << std::endl;
+		//std::cout << "Changed anim!" << std::endl;
 		SetAnimation(animations[0]);
 	}
 

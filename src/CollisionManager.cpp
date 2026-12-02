@@ -11,7 +11,47 @@ engine::CollisionManager* engine::CollisionManager::Get()
 	return instance;
 }
 
-bool engine::CollisionManager::IsCollidingAABB(Entity2D& a, Entity2D& b)
+void engine::CollisionManager::Initialize(std::vector<engine::Entity*>* entities)
+{
+}
+
+void engine::CollisionManager::Update()
+{
+	if (entities == nullptr) return;
+	if (entities->size() == 0) return;
+
+	for (int i = 0; i < entities->size() - 1; i++)
+	{
+		Entity2D& a = *(*entities)[i];
+
+		for (int j = i + 1; i < entities->size(); i++)
+		{
+			Entity2D& b = *(*entities)[j];
+
+			if (IsCollidingEntity(a,b))
+			{
+				a.OnCollision(&b);
+				b.OnCollision(&a);
+			}
+		}
+	}
+}
+
+void engine::CollisionManager::SetEntities(std::vector<Entity*>* entities)
+{		
+	this->entities->clear();
+
+	for (Entity* e : *entities)
+	{
+		Entity2D* e2D = dynamic_cast<Entity2D*>(e);
+		if (e2D != nullptr)
+		{
+			this->entities->push_back(e2D);
+		}
+	}
+}
+
+bool engine::CollisionManager::IsCollidingEntity(Entity2D& a, Entity2D& b)
 {
 	Bounds ab = a.GetBounds();
 	Bounds bb = b.GetBounds();
@@ -19,25 +59,37 @@ bool engine::CollisionManager::IsCollidingAABB(Entity2D& a, Entity2D& b)
 	math::Vector3 posA = a.GetPosition();
 	math::Vector3 posB = b.GetPosition();
 
+	ab.min += posA;
+	ab.max += posA;
+	bb.min += posB;
+	bb.max += posB;
+
+	return IsCollidingAABB(ab, bb);
+}
+
+bool engine::CollisionManager::IsCollidingAABB(Bounds& a, Bounds& b)
+{
 	return
-		ab.max.x + posA.x >= bb.min.x + posB.x && ab.min.x + posA.x <= bb.max.x + posB.x &&
-		ab.max.y + posA.y >= bb.min.y + posB.y && ab.min.y + posA.y <= bb.max.y + posB.y &&
-		ab.max.z + posA.z >= bb.min.z + posB.z && ab.min.z + posA.z <= bb.max.z + posB.z;
+		a.max.x >= b.min.x && a.min.x <= b.max.x &&
+		a.max.y >= b.min.y && a.min.y <= b.max.y &&
+		a.max.z >= b.min.z && a.min.z <= b.max.z;
 }
 
-bool engine::CollisionManager::IsPointInAABB(Entity2D& entity, math::Vector2 point)
+bool engine::CollisionManager::IsPointInEntity(Entity2D& entity, math::Vector2 point)
 {
-	return IsPointInAABB(entity.GetPosition(),entity.GetBounds(),point);
+	math::Vector2& localPoint = point;
+
+	localPoint.x -= entity.GetPosition().x;
+	localPoint.y -= entity.GetPosition().y;
+
+	return IsPointInAABB(entity.GetBounds(), point);
 }
 
-bool engine::CollisionManager::IsPointInAABB(math::Vector2 pos, Bounds bounds, math::Vector2 point)
-{
-	math::Vector2 localPoint = point;
-	localPoint.x -= pos.x;
-	localPoint.y -= pos.y;
 
-	bool horizontal = (bounds.min.x <= localPoint.x && bounds.max.x >= localPoint.x);
-	bool vertical = (bounds.min.y <= localPoint.y && bounds.max.y >= localPoint.y);
-	
+bool engine::CollisionManager::IsPointInAABB(Bounds bounds, math::Vector2 point)
+{
+	bool horizontal = (bounds.min.x <= point.x && bounds.max.x >= point.x);
+	bool vertical = (bounds.min.y <= point.y && bounds.max.y >= point.y);
+
 	return (horizontal && vertical);
 }
