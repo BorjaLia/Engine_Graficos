@@ -1,3 +1,5 @@
+#pragma once
+
 #include "Core.h"
 #include "GameTime.h"
 #include "Frame.h"
@@ -13,6 +15,7 @@ namespace engine
 	class ENGINE_API  Animation
 	{
 	public:
+		Animation();
 		Animation(float length, std::string name = "NULL");
 		~Animation();
 
@@ -32,16 +35,15 @@ namespace engine
 
 	private:
 
-		std::string name;
+		std::string name = "NULL";
 
-		float currentFrame;
+		float currentFrame = 0.0f;
+		float currentTime = 0.0f;
 
-		float currentTime;
+		float frameLength = 0.0f;
+		float animLength = 0.0f;
 
-		float frameLength;
-		float animLength;
-
-		float speed;
+		float speed = 1.0f;
 
 		std::vector<Frame> frames;
 	};

@@ -1,4 +1,5 @@
 #pragma once
+
 #include "Core.h"
 #include <string>
 
@@ -12,13 +13,20 @@ namespace engine
 	class ENGINE_API Material
 	{
 	private:
+
+		friend class ResourceManager;
+
+		Material(Shader* shader);
+		~Material();
+
 		Shader* m_Shader;
 		Texture* m_Texture;
 		utils::Color m_Tint;
 
 	public:
-		Material(const std::string& vertexPath, const std::string& fragmentPath);
-		~Material();
+
+		Material(const Material&) = delete;
+		Material& operator=(const Material&) = delete;
 
 		void SetTexture(Texture* texture);
 		void SetTint(utils::Color color);

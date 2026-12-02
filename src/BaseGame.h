@@ -7,6 +7,7 @@
 #include "Renderer.h"
 #include "Input.h"
 #include "Entity.h"
+#include "ResourceManager.h"
 #include "SceneManager.h"
 #include "Scene.h"
 #include "CollisionManager.h"
@@ -38,6 +39,7 @@ namespace engine
 		Window window;
 		Renderer* renderer = Renderer::Get();
 		Input* input = Input::Get();
+		ResourceManager* resourceManager = ResourceManager::Get();
 		SceneManager* sceneManager = SceneManager::Get();
 
 		CollisionManager* collisions = CollisionManager::Get();

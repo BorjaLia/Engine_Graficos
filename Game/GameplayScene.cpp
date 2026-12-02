@@ -1,5 +1,6 @@
 #include "GameplayScene.h"
 
+#include "ResourceManager.h"
 
 #include "Player.h"
 #include "GameManager.h"
@@ -14,20 +15,22 @@ void GameplayScene::Setup()
 	player->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
 	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
 
-	engine::Animation* idleAnim = new engine::Animation(0.5f);
+	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
+	player->SetTexture(playerTex);
+	
+	engine::Animation idleAnim = engine::Animation(0.5f);
 
-	idleAnim->AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
+	idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
 
 	player->AddAnimation(idleAnim);
 
-	engine::Animation* runAnim = new engine::Animation(1.5f);
+	engine::Animation runAnim = engine::Animation(1.5f);
 
-	runAnim->AddFrames(
+	runAnim.AddFrames(
 		math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(1200.0f, 1233.0f)),
 		math::Vector2(1200.0f, 1233.0f),
 		math::Vector2(6.0f, 5.0f)
 	);
 
 	player->AddAnimation(runAnim);
-
 }

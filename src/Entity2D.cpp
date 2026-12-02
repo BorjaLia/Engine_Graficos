@@ -8,12 +8,12 @@ engine::Entity2D::Entity2D()
 	vbo = 0;
 	ibo = 0;
 	vao = 0;
-	trs = 0;
+	trs = glm::mat4(1.0f);
 }
 
 engine::Entity2D::~Entity2D()
 {
-	delete material;
+
 }
 
 void engine::Entity2D::Initialize()
@@ -23,6 +23,7 @@ void engine::Entity2D::Initialize()
 
 void engine::Entity2D::Draw()
 {
+	if (!material) return;
 	Renderer::Get()->Draw(vao, ibo, trs, material);
 }
 
@@ -75,6 +76,11 @@ void engine::Entity2D::SetScale(math::Vector3 scale)
 	UpdateTransform();
 }
 
+void engine::Entity2D::SetMaterial(Material& material)
+{
+	this->material = &material;
+}
+
 void engine::Entity2D::UpdateTransform()
 {
 	trs = glm::mat4(1.0f);
@@ -87,7 +93,3 @@ void engine::Entity2D::UpdateTransform()
 
 	trs = glm::scale(trs, glm::vec3(scale.x, scale.y, scale.z));
 }
-
-
-
-

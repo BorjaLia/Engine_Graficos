@@ -1,6 +1,11 @@
 #include "Sprite.h"
 
-engine::Sprite::Sprite() : texture(new engine::Texture("res/assets/spritesheet.png"))
+#include "ResourceManager.h"
+
+engine::Sprite::Sprite():
+	currentFrame(0),
+	previousFrame(-1),
+	texture(&engine::ResourceManager::Get()->GetNoTexture())
 {
 	const int vertexAmount = 4;
 	math::Vertex vertices[vertexAmount];
@@ -27,7 +32,7 @@ engine::Sprite::Sprite() : texture(new engine::Texture("res/assets/spritesheet.p
 
 	SetIndex({ 0,1,2,2,3,0 });
 
-	material = new engine::Material("../res/shaders/VertexTexture.shader", "../res/shaders/FragmentTexture.shader");
+	SetMaterial(engine::ResourceManager::Get()->GetDefaultTextureMaterial());
 }
 
 engine::Sprite::~Sprite(void)
@@ -68,31 +73,35 @@ void engine::Sprite::SetTextureCoordinates(math::UVCoords uv1, math::UVCoords uv
 void engine::Sprite::SetTexture(engine::Texture& texture)
 {
 	this->texture = &texture;
-	material->SetTexture(this->texture);
 }
 
-void engine::Sprite::SetAnimation(Animation* animation)
+void engine::Sprite::SetAnimation(const Animation& animation)
 {
 	this->animation = animation;
-	previousFrame = std::numeric_limits<unsigned int>::max_digits10;
+	previousFrame = -1;
+}
+
+void engine::Sprite::ClearAnimation()
+{
+	this->animation = Animation();
 }
 
 void engine::Sprite::Start()
 {
-	material->SetTexture(texture);
+
 }
 
 void engine::Sprite::Update()
 {
-	if (!animation) return;
+	if (animation.GetFrames().empty()) return;
 
-	animation->Update();
+	animation.Update();
 
-	currentFrame = animation->CurrentFrame();
+	currentFrame = animation.CurrentFrame();
 
 	if (currentFrame != previousFrame)
 	{
-		math::UVCoords* uvs = animation->GetFrames()[currentFrame].uvCoords;
+		math::UVCoords* uvs = animation.GetFrames()[currentFrame].uvCoords;
 
 		SetTextureCoordinates(
 			(isFlippedX ? uvs[3].u : uvs[0].u), (isFlippedY ? uvs[1].v : uvs[0].v),
@@ -102,4 +111,14 @@ void engine::Sprite::Update()
 
 		previousFrame = currentFrame;
 	}
+}
+
+void engine::Sprite::Draw()
+{
+	if (material)
+	{
+		material->SetTexture(texture);
+	}
+
+	Entity2D::Draw();
 }

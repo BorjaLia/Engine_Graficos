@@ -4,17 +4,15 @@
 
 namespace engine
 {
-	Material::Material(const std::string& vertexPath, const std::string& fragmentPath)
-		: m_Texture(nullptr)
+	Material::Material(Shader* shader)
+		: m_Shader(shader),
+		m_Texture(nullptr),
+		m_Tint(utils::Color::white())
 	{
-		m_Shader = new Shader(vertexPath, fragmentPath);
-		m_Tint = utils::Color::white();
 	}
 
 	Material::~Material()
 	{
-		delete m_Shader;
-		//m_Texture should be handled by a Resource Manager.
 	}
 
 	void Material::SetTexture(Texture* texture)
@@ -34,6 +32,8 @@ namespace engine
 
 	void Material::Bind() const
 	{
+		if (!m_Shader) return;
+
 		m_Shader->Bind();
 
 		if (m_Texture)
@@ -46,7 +46,9 @@ namespace engine
 
 	void Material::Unbind() const
 	{
+		if (!m_Shader) return;
+
 		m_Shader->Unbind();
-		if (m_Texture) m_Texture->Unbind(); 
+		if (m_Texture) m_Texture->Unbind();
 	}
 }

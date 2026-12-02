@@ -15,7 +15,7 @@ BlueSquare::~BlueSquare()
 
 void BlueSquare::Start()
 {
-	material = new engine::Material("../res/shaders/VertexShaderOne.shader", "../res/shaders/FragmentShaderOne.shader");
+	//material = new engine::Material("../res/shaders/VertexShaderOne.shader", "../res/shaders/FragmentShaderOne.shader");
 }
 
 void BlueSquare::Update()

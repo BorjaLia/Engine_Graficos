@@ -26,6 +26,9 @@ namespace engine
 
 		const std::vector<Entity*>& GetEntityVector() const { return entities; };
 
+		bool GetClearResourcesOnUnload() const { return clearResourcesOnUnload; }
+		void SetClearResourcesOnUnload(bool clear) { clearResourcesOnUnload = clear; }
+
 		template <std::derived_from<Entity> T, typename... Args>
 		T* CreateEntity(Args&&... args);
 
@@ -43,6 +46,8 @@ namespace engine
 		std::string name;
 
 		std::vector<Entity*> entities;
+
+		bool clearResourcesOnUnload = true;
 	};
 
 	template<std::derived_from<Entity> T, typename ...Args>

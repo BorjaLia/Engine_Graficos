@@ -1,10 +1,10 @@
+#pragma once
+
 #include "Entity2D.h"
 #include "Core.h"
 #include "Animation.h"
 #include "Texture.h"
 #include "UVCoords.h"
-
-#include <limits>
 
 namespace engine
 {
@@ -12,12 +12,13 @@ namespace engine
 	{
 	protected:
 
-		Animation* animation;
+		Animation animation;
 
-		int currentFrame;
-		int previousFrame;
+		int currentFrame = 0;
+		int previousFrame = -1;
 
-		void SetAnimation(Animation* animation);
+		void SetAnimation(const Animation& animation);
+		void ClearAnimation();
 
 	public:
 		Sprite();
@@ -31,7 +32,7 @@ namespace engine
 		void SetTextureCoordinates(math::UVCoords uv1, math::UVCoords uv2, math::UVCoords uv3, math::UVCoords uv4);
 
 		void SetTexture(Texture& texture);
-		Texture GetTexture() { return *texture; };
+		Texture& GetTexture() { return *texture; };
 
 		void FlipX() { isFlippedX = !isFlippedX; }
 		void FlipY() { isFlippedY = !isFlippedY; }
@@ -44,9 +45,10 @@ namespace engine
 
 		void Start() override;
 		void Update() override;
+		void Draw() override;
 
 	private:
-		Texture* texture;
+		Texture* texture = nullptr;
 
 		bool isFlippedX = false;
 		bool isFlippedY = false;

@@ -8,9 +8,7 @@ Button::Button()
 
 Button::~Button()
 {
-	delete normalTexture;
-	delete hoverTexture;
-	delete clickTexture;
+
 }
 
 void Button::Start()
@@ -80,13 +78,13 @@ void Button::Update()
 	previousState = currentState;
 }
 
-void Button::SetupTextures(std::string normalPath, std::string hoverPath, std::string clickPath)
+void Button::SetupTextures(engine::Texture& normalTexture, engine::Texture& hoverTexture, engine::Texture& clickTexture)
 {
-	normalTexture = new engine::Texture(normalPath);
-	hoverTexture = new engine::Texture(hoverPath);
-	clickTexture = new engine::Texture(clickPath);
+	this->normalTexture = &normalTexture;
+		this->hoverTexture = &hoverTexture;
+		this->clickTexture = &clickTexture;
 
-	SetTexture(*normalTexture);
+	SetTexture(normalTexture);
 }
 
 void Button::ChangeState(State newState)

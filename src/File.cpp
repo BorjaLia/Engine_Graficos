@@ -22,9 +22,7 @@ void engine::File::SetRootPath(const std::string& path)
 
 std::string engine::File::GetAbsolutePath(const std::string& filepath)
 {
-	if (rootPath.empty()) return filepath;
-
-	return rootPath + filepath;
+	return std::filesystem::absolute(std::filesystem::path(rootPath) / filepath).lexically_normal().string();
 }
 
 bool engine::File::ReadFile(const std::string& filepath, std::string& outText, FileType type)
