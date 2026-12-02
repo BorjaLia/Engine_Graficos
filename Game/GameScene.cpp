@@ -1,7 +1,8 @@
+#include <ResourceManager.h>
 #include "GameScene.h"
 #include "Samus.h"
-#include <ResourceManager.h>
 #include "ChozoStatue.h"
+#include "MagentaFilter.h"
 
 using namespace math;
 
@@ -48,20 +49,25 @@ void GameScene::Setup()
 
 	samus->AddAnimation(runningRight);
 
-	ChozoStatue* chozo = CreateEntity<ChozoStatue>();
+	ChozoStatue* chozoStatue = CreateEntity<ChozoStatue>();
 
-	chozo->SetPosition(Vector3(-20, 0, 0));
-	chozo->SetScale(Vector3(15, 15, 0));
+	chozoStatue->SetPosition(Vector3(-20, 0, 0));
+	chozoStatue->SetScale(Vector3(15, 15, 0));
 
-	chozo->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/ZeroMission_ChozoStatues.png"));
+	chozoStatue->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/ZeroMission_ChozoStatues.png"));
 
 	engine::Animation normal = engine::Animation();
 	normal.AddFrame(Rect(Vector2(2, 0), Vector2(114, 114)), Vector2(250, 114));
 
-	chozo->AddAnimation(normal);
+	chozoStatue->AddAnimation(normal);
 
 	engine::Animation activated = engine::Animation();
 	activated.AddFrame(Rect(Vector2(123, 0), Vector2(125, 114)), Vector2(250, 114));
 
-	chozo->AddAnimation(activated);
+	chozoStatue->AddAnimation(activated);
+
+	MagentaFilter* magentaFilter = CreateEntity<MagentaFilter>();
+
+	magentaFilter->SetPosition(Vector3(0, 0, 0));
+	magentaFilter->SetScale(Vector3(10, 10, 1));
 }
