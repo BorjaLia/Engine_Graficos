@@ -39,15 +39,18 @@ void ChozoStatue::Update()
 
 void ChozoStatue::OnCollision(engine::Entity2D* other)
 {
+	bool currentlyColliding = (isColliding || wasColliding);
+
+	isColliding = true;
+
+	if (currentlyColliding) return;
+
 	if (currentHealth <= 0) return;
 
 	if (currentcollisionCooldown > 0) return;
 
-	if (isColliding && wasColliding) return;
 
 	currentcollisionCooldown = collisionCooldownLimit;
-
-	isColliding = true;
 
 	std::cout << "ChozoStatue has taken a hit!" << std::endl;
 
@@ -69,6 +72,8 @@ void ChozoStatue::AddAnimation(const engine::Animation& animation)
 void ChozoStatue::Reset()
 {
 	currentHealth = maxHealth;
+
+	currentcollisionCooldown = 0.0f;
 
 	currentAnimation = AnimationState::GREEN;
 	SetAnimation(animations[static_cast<int>(currentAnimation)]);

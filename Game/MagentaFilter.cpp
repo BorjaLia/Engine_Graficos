@@ -12,20 +12,9 @@ MagentaFilter::~MagentaFilter()
 {
 }
 
-void MagentaFilter::Initialize()
+void MagentaFilter::Start()
 {
-	AddVertex(math::Vertex(math::Vector2(-0.1f, -0.1f), color));
-	AddVertex(math::Vertex(math::Vector2(-0.1f, 0.1f), color));
-	AddVertex(math::Vertex(math::Vector2(0.1f, 0.1f), color));
-	AddVertex(math::Vertex(math::Vector2(0.1f, -0.1f), color));
-
-	SetIndex({ 0,1,2,2,3,0 });
-
-	SetMaterial(engine::ResourceManager::Get()->GetMaterial("res/shaders/VertexShaderFlat.shader","res/shaders/FragmentShaderFlat.shader"));
-	
 	SetTint(color);
-
-	Shape::Initialize();
 }
 
 void MagentaFilter::Update()
