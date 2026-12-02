@@ -1,4 +1,4 @@
-# Usage Guide {#guide_page}
+# Usage Guide
 
 This guide walks through building a game with `Engine_Graficos`—from wiring up your application entry point and registering scenes to creating entities, loading assets, and handling input and collisions.
 

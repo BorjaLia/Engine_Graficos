@@ -5,6 +5,13 @@
 A custom C++ OpenGL graphics engine built as a dynamic library (`DLL`).
 Designed to be paired with a separate game executable (`EXE`).
 
+
+## ----------------------------------
+## [QUICK START GUIDE - STEFANO CLICK HERE](docs/QuickStart.md)    
+## ----------------------------------
+
+
+
 ## Documentation
 
 * [Architecture & Core Types](docs/Architecture.md) — Engine subsystems, class hierarchy, math/data types, and memory ownership rules.

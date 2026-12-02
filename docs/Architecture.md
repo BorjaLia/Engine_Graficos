@@ -1,4 +1,4 @@
- # Architecture & Core Types {#arquitecture_page}
+ # Architecture & Core Types
 
 This document outlines the core subsystems, public classes, supporting types, and memory ownership rules of `Engine_Graficos`. For execution order and frame timing, see [Engine Lifecycle](Lifecycle.md).
 
