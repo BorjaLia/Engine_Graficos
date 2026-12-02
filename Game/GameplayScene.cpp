@@ -14,11 +14,11 @@ void GameplayScene::Setup()
 
 	player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
 	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+	player->SetBounds(engine::Bounds(player->GetScale()));
 
 	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
 	player->SetTexture(playerTex);
 	
-	player->SetBounds(engine::Bounds(player->GetScale()));
 
 	engine::Animation idleAnim = engine::Animation(0.5f);
 
