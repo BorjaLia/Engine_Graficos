@@ -60,6 +60,5 @@ namespace engine
 		void Start() override;
 
 		void Update() override;
-
 	};
 }

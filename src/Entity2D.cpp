@@ -23,6 +23,11 @@ void engine::Entity2D::Initialize()
 
 void engine::Entity2D::Draw()
 {
+	if (material)
+	{
+		material->SetTint(tint);
+	}
+
 	Renderer::Get()->Draw(vao, ibo, trs, material);
 }
 

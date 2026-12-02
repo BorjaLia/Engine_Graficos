@@ -88,6 +88,11 @@ namespace math
 			return Vector3(x / s, y / s, z / s);
 		}
 
+		Vector3 operator / (Vector3 v)
+		{
+			return Vector3(x / v.x, y /v.y, z / v.z);
+		}
+
 		bool operator == (const Vector3& v) const
 		{
 			return (x == v.x && y == v.y && z == v.z);
