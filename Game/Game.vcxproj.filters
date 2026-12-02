@@ -22,6 +22,9 @@
     <ClInclude Include="Samus.h">
       <Filter>Objects</Filter>
     </ClInclude>
+    <ClInclude Include="ChozoStatue.h">
+      <Filter>Objects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Game.cpp">
@@ -34,6 +37,9 @@
       <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Samus.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="ChozoStatue.cpp">
       <Filter>Objects</Filter>
     </ClCompile>
   </ItemGroup>

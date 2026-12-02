@@ -1,6 +1,7 @@
 #include "GameScene.h"
 #include "Samus.h"
 #include <ResourceManager.h>
+#include "ChozoStatue.h"
 
 using namespace math;
 
@@ -46,4 +47,22 @@ void GameScene::Setup()
 	runningRight.SetLength(0.3f);
 
 	samus->AddAnimation(runningRight);
+
+	ChozoStatue* chozo = CreateEntity<ChozoStatue>();
+
+	chozo->SetPosition(Vector3(-20, 0, 0));
+	chozo->SetScale(Vector3(15, 15, 0));
+
+	chozo->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/ZeroMission_ChozoStatues.png"));
+
+	engine::Animation normal = engine::Animation();
+	normal.AddFrame(Rect(Vector2(2, 0), Vector2(114, 114)), Vector2(250, 114));
+
+	chozo->AddAnimation(normal);
+
+	engine::Animation activated = engine::Animation();
+	activated.AddFrame(Rect(Vector2(123, 0), Vector2(125, 114)), Vector2(250, 114));
+
+	chozo->AddAnimation(activated);
+
 }
