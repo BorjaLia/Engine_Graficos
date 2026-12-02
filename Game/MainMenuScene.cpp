@@ -1,8 +1,10 @@
 #include "MainMenuScene.h"
 
+#include "SceneManager.h"
+#include "ResourceManager.h"
+
 #include "Game.h"
 #include "Button.h"
-#include "SceneManager.h"
 
 void MainMenuScene::Setup()
 {
@@ -12,9 +14,9 @@ void MainMenuScene::Setup()
 	playButton->SetScale(math::Vector3(20.0f, 10.0f, 1.0f));
 
 	playButton->SetupTextures(
-		"res/assets/Button.png",
-		"res/assets/ButtonHovered.png",
-		"res/assets/ButtonClick.png");
+		engine::ResourceManager::Get()->GetTexture("res/assets/Button.png"),
+		engine::ResourceManager::Get()->GetTexture("res/assets/ButtonHovered.png"),
+		engine::ResourceManager::Get()->GetTexture("res/assets/ButtonClick.png"));
 
 	playButton->onClick = []()
 		{

@@ -1,5 +1,7 @@
 #include "Scene.h"
 
+#include "ResourceManager.h"
+
 engine::Scene::Scene(std::string name)
 {
 	this->name = name;
@@ -35,6 +37,10 @@ void engine::Scene::Shutdown()
 	{
 		delete e;
 	}
-
 	entities.clear();
+
+	if (clearResourcesOnUnload)
+	{
+		ResourceManager::Get()->Clear();
+	}
 }

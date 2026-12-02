@@ -1,10 +1,12 @@
 #include "Sprite.h"
 
+#include "ResourceManager.h"
+
 engine::Sprite::Sprite()
 	: animation(nullptr),
 	currentFrame(0),
 	previousFrame(-1),
-	texture(&engine::Texture::NoTexture())
+	texture(&engine::ResourceManager::Get()->GetNoTexture())
 {
 	const int vertexAmount = 4;
 	math::Vertex vertices[vertexAmount];
@@ -31,7 +33,7 @@ engine::Sprite::Sprite()
 
 	SetIndex({ 0,1,2,2,3,0 });
 
-	SetMaterial(engine::Material::DefaultTextureMaterial());
+	SetMaterial(engine::ResourceManager::Get()->GetDefaultTextureMaterial());
 }
 
 engine::Sprite::~Sprite(void)

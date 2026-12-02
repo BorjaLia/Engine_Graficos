@@ -10,18 +10,21 @@ namespace engine
 	class ENGINE_API Texture
 	{
 	public:
-		Texture(const std::string path);
-		~Texture();
-
-		static Texture& NoTexture();
+		Texture(const Texture&) = delete;
+		Texture& operator=(const Texture&) = delete;
 
 		void Bind(unsigned int slot = 0) const;
 		void Unbind();
 
 		inline math::Vector2 GetSize() const { return size; };
+		inline bool IsValid() const { return isValid; }
 
 	private:
+		friend class ResourceManager;
+
 		Texture();
+		Texture(const std::string& path);
+		~Texture();
 
 		unsigned int rendererId;
 		std::string filePath = "";
@@ -29,5 +32,6 @@ namespace engine
 		unsigned char* localBuffer;
 		math::Vector2 size;
 		int BPP;
+		bool isValid = false;
 	};
 }

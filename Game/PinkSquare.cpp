@@ -13,7 +13,7 @@ PinkSquare::~PinkSquare()
 
 void PinkSquare::Start()
 {
-	material = new engine::Material("../res/shaders/VertexShaderOne.shader", "../res/shaders/FragmentShaderOne.shader");
+	//material = new engine::Material("../res/shaders/VertexShaderOne.shader", "../res/shaders/FragmentShaderOne.shader");
 }
 
 void PinkSquare::Update()
