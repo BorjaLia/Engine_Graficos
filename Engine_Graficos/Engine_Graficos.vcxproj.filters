@@ -59,9 +59,6 @@
     <Filter Include="External\stb">
       <UniqueIdentifier>{2e8ae8b4-ee06-42e9-9f57-8fe6445441c3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Utils\ErrorHandling">
-      <UniqueIdentifier>{8cb45271-3492-4bbc-bb14-45c02a877ae6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Math\Vector4">
       <UniqueIdentifier>{035089ae-f0cd-459e-8268-319c5cfce4d4}</UniqueIdentifier>
     </Filter>
@@ -138,9 +135,6 @@
     </ClCompile>
     <ClCompile Include="..\src\Texture.cpp">
       <Filter>Renderer\Texture</Filter>
-    </ClCompile>
-    <ClCompile Include="..\src\GLFunctions.cpp">
-      <Filter>Utils\ErrorHandling</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Material.cpp">
       <Filter>Entity\Entity2D\Material</Filter>
@@ -221,9 +215,6 @@
     </ClInclude>
     <ClInclude Include="..\src\Texture.h">
       <Filter>Renderer\Texture</Filter>
-    </ClInclude>
-    <ClInclude Include="..\src\GLFunctions.h">
-      <Filter>Utils\ErrorHandling</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Material.h">
       <Filter>Entity\Entity2D\Material</Filter>

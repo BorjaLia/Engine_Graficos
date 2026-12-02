@@ -28,7 +28,6 @@
     <ClCompile Include="..\src\File.cpp" />
     <ClCompile Include="..\src\Frame.cpp" />
     <ClCompile Include="..\src\GameTime.cpp" />
-    <ClCompile Include="..\src\GLFunctions.cpp" />
     <ClCompile Include="..\src\Input.cpp" />
     <ClCompile Include="..\src\Material.cpp" />
     <ClCompile Include="..\src\MathConversion.cpp" />
@@ -56,7 +55,6 @@
     <ClInclude Include="..\src\File.h" />
     <ClInclude Include="..\src\Frame.h" />
     <ClInclude Include="..\src\GameTime.h" />
-    <ClInclude Include="..\src\GLFunctions.h" />
     <ClInclude Include="..\src\Input.h" />
     <ClInclude Include="..\src\Keycodes.h" />
     <ClInclude Include="..\src\Material.h" />
