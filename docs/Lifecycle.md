@@ -1,4 +1,4 @@
-# Engine Lifecycle {#lifecycle_page}
+# Engine Lifecycle
 
 This document describes the execution flow of `Engine_Graficos` from the moment `BaseGame::Run()` is called until application shutdown. For details on the classes referenced below, see [Architecture & Core Types](Architecture.md).
 

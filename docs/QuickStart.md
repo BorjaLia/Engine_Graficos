@@ -1,4 +1,4 @@
-# Quick Start {#quickstart_page}
+# Quick Start
 
 This is how to very quickly set up a game in `Engine_Graficos`.
 For in-depth guides, refer to the [Use Guide](UseGuide.md).
@@ -32,7 +32,7 @@ void Game::SetupScenes()
 ### What is a scene?
 
 A scene is, in esence, a list of entities for the engine to use. You can have as many or as little as you want, but at least one is neccesary.
-Check out the other [documents](index.html) for more info.
+Check out the [Use Guide](UseGuide.md) for more info.
 
 For a scene you just need to do this:
 
