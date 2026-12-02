@@ -9,7 +9,7 @@ void Samus::AddAnimation(const engine::Animation& animation)
 void Samus::Start()
 {
 	SetAnimation(animations[0]);
-	wasMoving = false;
+	previousDelta = 0;
 }
 
 void Samus::Update()
@@ -21,18 +21,16 @@ void Samus::Update()
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) dir.x -= 1.0f;
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
 
-	if (!wasMoving && dir.x != 0)
+	if (previousDelta != dir.x)
 	{
 		if (dir.x > 0)
 			SetAnimation(animations[2]);
-		else
+		else if (dir.x < 0)
 			SetAnimation(animations[1]);
+		else
+			SetAnimation(animations[0]);
 	}
-	else if (wasMoving && dir.x == 0)
-		SetAnimation(animations[0]);
 
-	if (dir.x == 0) wasMoving = false;
-	else wasMoving = true;
-
+	previousDelta = dir.x;
 	this->SetPosition(this->GetPosition() + (dir * SPEED * engine::Time::GetDeltaTime()));
 }
