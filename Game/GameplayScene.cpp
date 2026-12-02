@@ -1,10 +1,8 @@
 #include "GameplayScene.h"
 
-
 #include "Player.h"
 #include "Enemy.h"
 #include "GameManager.h"
-
 
 void GameplayScene::Setup()
 {
@@ -14,7 +12,7 @@ void GameplayScene::Setup()
 
 	player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
 	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	player->setBounds(engine::Bounds(player->GetScale()));
+	player->SetBounds(engine::Bounds(player->GetScale()));
 
 	engine::Animation* idleAnim = new engine::Animation(0.5f);
 
@@ -37,7 +35,7 @@ void GameplayScene::Setup()
 
 	enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
 	enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	enemy->setBounds(engine::Bounds(enemy->GetScale()));
+	enemy->SetBounds(engine::Bounds(enemy->GetScale()));
 
 	engine::Texture* enemyTex = new engine::Texture("res/assets/images.png");
 
