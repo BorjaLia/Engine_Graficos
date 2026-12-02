@@ -33,14 +33,14 @@ namespace utils
 			this->a = 1;
 		}
 
-		static Color red() { return Color(1, 0, 0); }
-		static Color green() { return Color(0, 1, 0); }
-		static Color blue() { return Color(0, 0, 1); }
+		static Color Red() { return Color(1, 0, 0); }
+		static Color Green() { return Color(0, 1, 0); }
+		static Color Blue() { return Color(0, 0, 1); }
 
-		static Color yellow() { return Color(1, 1, 0); }
-		static Color pink() { return Color(1, 0, 1); }
+		static Color Yellow() { return Color(1, 1, 0); }
+		static Color Pink() { return Color(1, 0, 1); }
 
-		static Color white() { return Color(1, 1, 1); }
-		static Color black() { return Color(0, 0, 0); }
+		static Color White() { return Color(1, 1, 1); }
+		static Color Black() { return Color(0, 0, 0); }
 	};
 }

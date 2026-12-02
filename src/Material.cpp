@@ -7,7 +7,7 @@ namespace engine
 	Material::Material(Shader* shader)
 		: m_Shader(shader),
 		m_Texture(nullptr),
-		m_Tint(utils::Color::white())
+		m_Tint(utils::Color::White())
 	{
 	}
 

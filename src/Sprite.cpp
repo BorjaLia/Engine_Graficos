@@ -20,10 +20,10 @@ engine::Sprite::Sprite():
 	vertices[2].textureCoords = math::UVCoords(1.0f, 1.0f);
 	vertices[3].textureCoords = math::UVCoords(1.0f, 0.0f);
 
-	vertices[0].color = utils::Color::white();
-	vertices[1].color = utils::Color::white();
-	vertices[2].color = utils::Color::white();
-	vertices[3].color = utils::Color::white();
+	vertices[0].color = utils::Color::White();
+	vertices[1].color = utils::Color::White();
+	vertices[2].color = utils::Color::White();
+	vertices[3].color = utils::Color::White();
 
 	for (int i = 0; i < vertexAmount; i++)
 	{
