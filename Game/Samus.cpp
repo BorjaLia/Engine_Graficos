@@ -1,0 +1,14 @@
+#include "Samus.h"
+#include <Input.h>
+
+void Samus::Update()
+{
+	engine::Sprite::Update();
+
+	math::Vector3 dir = math::Vector3::zero();
+
+	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) dir.x -= 1.0f;
+	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
+
+	this->SetPosition(this->GetPosition() + (dir * SPEED * engine::Time::GetDeltaTime()));
+}

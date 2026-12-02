@@ -1,11 +1,9 @@
 #include "SceneManager.h"
 #include "Game.h"
 
-#include "MainMenuScene.h"
-#include "GameplayScene.h"
+#include "GameScene.h"
 
 void Game::SetupScenes()
 {
- 	engine::SceneManager::Get()->RegisterScene(new MainMenuScene("MainMenuScene"));
- 	engine::SceneManager::Get()->RegisterScene(new GameplayScene("GameplayScene"));
+ 	engine::SceneManager::Get()->RegisterScene(new GameScene());
 }
