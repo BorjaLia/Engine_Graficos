@@ -95,6 +95,9 @@
     <Filter Include="Scenes">
       <UniqueIdentifier>{0bdfaf8b-637a-45a0-a8e2-0a69350b6fa3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Utils\ResourceManager">
+      <UniqueIdentifier>{6b3d697c-7f2f-4c51-9629-cf5fc06b76e3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\BaseGame.cpp">
@@ -162,6 +165,9 @@
     </ClCompile>
     <ClCompile Include="..\src\SceneManager.cpp">
       <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ResourceManager.cpp">
+      <Filter>Utils\ResourceManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -260,6 +266,9 @@
     </ClInclude>
     <ClInclude Include="..\src\MathUtils.h">
       <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ResourceManager.h">
+      <Filter>Utils\ResourceManager</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

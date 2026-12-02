@@ -20,10 +20,10 @@ PlayerSquare::~PlayerSquare()
 
 void PlayerSquare::Start()
 {
-	material = new engine::Material("../res/shaders/VertexTexture.shader", "../res/shaders/FragmentTexture.shader");
+	//material = new engine::Material("../res/shaders/VertexTexture.shader", "../res/shaders/FragmentTexture.shader");
 
-	engine::Texture* myTexture = new engine::Texture("res/assets/images.png");
-	material->SetTexture(myTexture);
+	//engine::Texture* myTexture = new engine::Texture("res/assets/images.png");
+	//material->SetTexture(myTexture);
 }
 
 void PlayerSquare::Update()

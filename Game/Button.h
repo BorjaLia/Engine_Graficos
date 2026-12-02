@@ -29,7 +29,7 @@ public:
 
 	void SetOnClick(std::function<void()> func) { onClick = func; };
 
-	void SetupTextures(std::string normalPath, std::string hoverPath, std::string clickPath);
+	void SetupTextures(engine::Texture& normalTexture, engine::Texture& hoverTexture, engine::Texture& clickTexture);
 	void ChangeState(State newState);
 
 private:

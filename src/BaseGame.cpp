@@ -52,11 +52,10 @@ void engine::BaseGame::Run()
 
 void engine::BaseGame::Initialize()
 {
-
-
 	window.Initialize();
 	input->Initialize(window);
 	renderer->Initialize(window);
+	resourceManager->Initialize();
 	sceneManager->Initialize();
 	collisionManager->Initialize(&entities);
 	
@@ -74,7 +73,9 @@ void engine::BaseGame::Initialize()
 void engine::BaseGame::Shutdown()
 {
 	sceneManager->Shutdown();
+	resourceManager->Shutdown();
 	input->Shutdown();
+	renderer->Shutdown();
 	window.Shutdown();
 }
 

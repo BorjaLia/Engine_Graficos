@@ -20,10 +20,7 @@ Player::Player()
 
 Player::~Player()
 {
-	for (int i = 0; i < animations.size(); i++)
-	{
-		if (animations[i]) delete animations[i];
-	}
+
 }
 
 void Player::Start()
@@ -59,11 +56,11 @@ void Player::Update()
 
 	if (isRunning && !wasRunning)
 	{
-		animation->SetSpeed(runMultiplier);
+		animation.SetSpeed(runMultiplier);
 	}
 	else if (!isRunning && !wasRunning)
 	{
-		animation->SetSpeed(1.0f);
+		animation.SetSpeed(1.0f);
 	}
 
 	wasRunning = isRunning;
@@ -97,7 +94,18 @@ void Player::OnCollision(engine::Entity2D* other)
 	this->dir += pushDir * 20.0f;
 }
 
-void Player::AddAnimation(engine::Animation* animation)
+void Player::OnCollision(engine::Entity2D* other)
+{
+	std::cout << "Player collided with something" << std::endl;
+
+	std::cout << "Enemy collided with something" << std::endl;
+	math::Vector3 pushDir = (this->GetPosition() - other->GetPosition());
+	pushDir.normalize();
+
+	this->dir += pushDir * 20.0f;
+}
+
+void Player::AddAnimation(const engine::Animation& animation)
 {
 	animations.push_back(animation);
 }

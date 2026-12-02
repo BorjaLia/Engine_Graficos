@@ -12,12 +12,13 @@ namespace engine
 	{
 	protected:
 
-		Animation* animation;
+		Animation animation;
 
-		int currentFrame;
-		int previousFrame;
+		int currentFrame = 0;
+		int previousFrame = -1;
 
-		void SetAnimation(Animation* animation);
+		void SetAnimation(const Animation& animation);
+		void ClearAnimation();
 
 	public:
 		Sprite();
