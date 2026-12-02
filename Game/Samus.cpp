@@ -21,6 +21,9 @@ void Samus::Update()
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) dir.x -= 1.0f;
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
 
+	if (dir.x < 0 && isCollidingLeft) dir.x = 0;
+	if (dir.x > 0 && isCollidingRight) dir.x = 0;
+
 	if (previousDelta != dir.x)
 	{
 		if (dir.x > 0)
@@ -33,4 +36,15 @@ void Samus::Update()
 
 	previousDelta = dir.x;
 	this->SetPosition(this->GetPosition() + (dir * SPEED * engine::Time::GetDeltaTime()));
+
+	isCollidingLeft = false;
+	isCollidingRight = false;
+}
+
+void Samus::OnCollision(Entity2D* other)
+{
+	if (other->GetPosition().x > position.x)
+		isCollidingRight = true;
+	else if (other->GetPosition().x < position.x)
+		isCollidingLeft = true;
 }
