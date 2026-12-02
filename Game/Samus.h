@@ -5,6 +5,8 @@ class Samus : public engine::Sprite
 {
 private:
 	const float SPEED = 50;
+
+	bool wasMoving = false;
 	std::vector<engine::Animation> animations;
 
 public:
