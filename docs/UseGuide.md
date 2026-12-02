@@ -4,9 +4,6 @@ This guide walks through building a game with `Engine_Graficos`—from wiring up
 
 For subsystem details and full class diagrams, see [Architecture & Core Types](Architecture.md) and [Engine Lifecycle](Lifecycle.md).
 
-## Coming from Unity?
-
-If you have worked with Unity before, most concepts in `Engine_Graficos` map cleanly to familiar equivalents. The main structural difference is that this engine uses **class inheritance** (`Entity` → `Entity2D` → `Sprite`) rather than a component system (`GameObject` + `MonoBehaviour`).
 
 | Unity Concept | `Engine_Graficos` Equivalent | Notes |
 | :--- | :--- | :--- |
