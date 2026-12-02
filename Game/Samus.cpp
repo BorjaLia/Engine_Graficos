@@ -1,6 +1,16 @@
 #include "Samus.h"
 #include <Input.h>
 
+void Samus::AddAnimation(const engine::Animation& animation)
+{
+	animations.push_back(animation);
+}
+
+void Samus::Start()
+{
+	SetAnimation(animations[0]);
+}
+
 void Samus::Update()
 {
 	engine::Sprite::Update();
