@@ -1,5 +1,15 @@
 #include "Animation.h"
 
+engine::Animation::Animation() :
+	name(name),
+	currentTime(0),
+	currentFrame(0),
+	frameLength(1.0f),
+	animLength(1.0f),
+	speed(1.0f)
+{
+}
+
 engine::Animation::Animation(float length, std::string name) :
 	name(name),
 	currentTime(0),

@@ -11,7 +11,7 @@ public:
 	void Start() override;
 	void Update() override;
 	
-	void AddAnimation(engine::Animation* animation);
+	void AddAnimation(const engine::Animation& animation);
 
 	const bool IsGrounded() const { return isGrounded; };
 	const math::Vector2 GetDir() const { return dir; };
@@ -38,7 +38,7 @@ private:
 
 	math::Vector3 dir;
 
-	std::vector<engine::Animation*> animations;
+	std::vector<engine::Animation> animations;
 
 	//test 
 

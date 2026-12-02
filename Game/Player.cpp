@@ -20,10 +20,7 @@ Player::Player()
 
 Player::~Player()
 {
-	for (int i = 0; i < animations.size(); i++)
-	{
-		if (animations[i]) delete animations[i];
-	}
+
 }
 
 void Player::Start()
@@ -59,11 +56,11 @@ void Player::Update()
 
 	if (isRunning && !wasRunning)
 	{
-		animation->SetSpeed(runMultiplier);
+		animation.SetSpeed(runMultiplier);
 	}
 	else if (!isRunning && !wasRunning)
 	{
-		animation->SetSpeed(1.0f);
+		animation.SetSpeed(1.0f);
 	}
 
 	wasRunning = isRunning;
@@ -86,7 +83,7 @@ void Player::Update()
 	UpdateVisuals();
 }
 
-void Player::AddAnimation(engine::Animation* animation)
+void Player::AddAnimation(const engine::Animation& animation)
 {
 	animations.push_back(animation);
 }

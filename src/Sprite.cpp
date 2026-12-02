@@ -2,8 +2,7 @@
 
 #include "ResourceManager.h"
 
-engine::Sprite::Sprite()
-	: animation(nullptr),
+engine::Sprite::Sprite():
 	currentFrame(0),
 	previousFrame(-1),
 	texture(&engine::ResourceManager::Get()->GetNoTexture())
@@ -76,10 +75,15 @@ void engine::Sprite::SetTexture(engine::Texture& texture)
 	this->texture = &texture;
 }
 
-void engine::Sprite::SetAnimation(Animation* animation)
+void engine::Sprite::SetAnimation(const Animation& animation)
 {
 	this->animation = animation;
 	previousFrame = -1;
+}
+
+void engine::Sprite::ClearAnimation()
+{
+	this->animation = Animation();
 }
 
 void engine::Sprite::Start()
@@ -89,15 +93,15 @@ void engine::Sprite::Start()
 
 void engine::Sprite::Update()
 {
-	if (!animation) return;
+	if (animation.GetFrames().empty()) return;
 
-	animation->Update();
+	animation.Update();
 
-	currentFrame = animation->CurrentFrame();
+	currentFrame = animation.CurrentFrame();
 
 	if (currentFrame != previousFrame)
 	{
-		math::UVCoords* uvs = animation->GetFrames()[currentFrame].uvCoords;
+		math::UVCoords* uvs = animation.GetFrames()[currentFrame].uvCoords;
 
 		SetTextureCoordinates(
 			(isFlippedX ? uvs[3].u : uvs[0].u), (isFlippedY ? uvs[1].v : uvs[0].v),
