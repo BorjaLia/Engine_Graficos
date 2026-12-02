@@ -8,7 +8,7 @@ void Samus::AddAnimation(const engine::Animation& animation)
 
 void Samus::Start()
 {
-	SetAnimation(animations[0]);
+	SetAnimation(animations[2]);
 }
 
 void Samus::Update()

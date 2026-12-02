@@ -14,14 +14,36 @@ void GameScene::Setup()
 	samus->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/metroid_zero_mission_sprite_sheet_upgrade_by_omegachaino_dcdl6q7-pre.png"));
 	engine::Animation idle = engine::Animation();
 
-	// 51 x 70  -- 9 0
-	// 24 5, 36x65
+	// 14 0, 56x65
 	idle.AddFrame(Rect(Vector2(14, 0), Vector2(56, 65)), Vector2(816, 979));
 	idle.AddFrame(Rect(Vector2(80, 0), Vector2(56, 65)), Vector2(816, 979));
 	idle.AddFrame(Rect(Vector2(144, 0), Vector2(56, 65)), Vector2(816, 979));
 	idle.AddFrame(Rect(Vector2(208, 0), Vector2(56, 65)), Vector2(816, 979));
 	idle.AddFrame(Rect(Vector2(273, 0), Vector2(56, 65)), Vector2(816, 979));
-	idle.SetLength(0.5f);
+	idle.SetLength(0.3f);
 
 	samus->AddAnimation(idle);
+
+	engine::Animation runningLeft = engine::Animation();
+
+	//	13 172, 56x65
+	runningLeft.AddFrame(Rect(Vector2(23, 172), Vector2(56, 65)), Vector2(816, 979));
+	runningLeft.AddFrame(Rect(Vector2(97, 172), Vector2(56, 65)), Vector2(816, 979));
+	runningLeft.AddFrame(Rect(Vector2(260, 172), Vector2(56, 65)), Vector2(816, 979));
+	runningLeft.AddFrame(Rect(Vector2(344, 172), Vector2(56, 65)), Vector2(816, 979));
+	runningLeft.AddFrame(Rect(Vector2(424, 172), Vector2(56, 65)), Vector2(816, 979));
+	runningLeft.SetLength(0.3f);
+
+	samus->AddAnimation(runningLeft);
+
+	engine::Animation runningRight = engine::Animation();
+
+	runningRight.AddFrame(Rect(Vector2(23, 247), Vector2(56, 65)), Vector2(816, 979));
+	runningRight.AddFrame(Rect(Vector2(97, 247), Vector2(56, 65)), Vector2(816, 979));
+	runningRight.AddFrame(Rect(Vector2(260, 247), Vector2(56, 65)), Vector2(816, 979));
+	runningRight.AddFrame(Rect(Vector2(344, 247), Vector2(56, 65)), Vector2(816, 979));
+	runningRight.AddFrame(Rect(Vector2(424, 247), Vector2(56, 65)), Vector2(816, 979));
+	runningRight.SetLength(0.3f);
+
+	samus->AddAnimation(runningRight);
 }
