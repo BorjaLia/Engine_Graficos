@@ -25,12 +25,8 @@ public:
 private:
 
 	void CaptureInputs(); // Updates the direction according to the inputs
-	void ValidateDirection(); // Validates the direction if any collisions are happening
 	void Move(); // Updates the position according to the direction
 	void UpdateAnimation(); // Updates the current animation according to the movement direction
-
-	// Collisions
-	int collisionSide = 0; // -1 collision on left, 1 collision on right, 0 no collision
 
 	//Movement
 	math::Vector3 direction = math::Vector3::zero();

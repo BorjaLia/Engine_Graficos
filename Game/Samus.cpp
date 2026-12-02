@@ -1,7 +1,7 @@
 #include "Samus.h"
 
 #include "Input.h"
-#include "ChozoStatue.h"
+#include "Bounds.h"
 
 Samus::Samus()
 {
@@ -22,7 +22,6 @@ void Samus::Start()
 void Samus::Update()
 {
 	CaptureInputs();
-	ValidateDirection();
 	Move();
 	UpdateAnimation();
 
@@ -35,14 +34,6 @@ void Samus::CaptureInputs()
 {
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) direction.x -= 1.0f;
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) direction.x += 1.0f;	
-}
-
-void Samus::ValidateDirection()
-{
-	if (collisionSide == 0) return;
-
-	if (direction.x > 0 && collisionSide < 0) direction.x = 0;
-	if (direction.x < 0 && collisionSide > 0) direction.x = 0;
 }
 
 void Samus::Move()
@@ -82,14 +73,19 @@ void Samus::OnCollision(engine::Entity2D* other)
 	math::Vector3 thisScale = this->GetScale();
 	math::Vector3 otherScale = other->GetScale();
 
-	collisionSide = (thisPos.x < otherPos.x) ? -1.0f : 1.0f; // negative is left positive is right
-
-	math::Vector3 thisBoundLimit = (collisionSide < 0) ? this->GetBounds().max : this->GetBounds().min;
-	math::Vector3 otherBoundLimit = (collisionSide < 0) ? other->GetBounds().min : other->GetBounds().max;
+	engine::Bounds thisBounds = this->GetBounds();
+	engine::Bounds otherBounds= other->GetBounds();
 
 	math::Vector3 newPos = thisPos;
 
-	newPos.x -= (collisionSide) * ((thisBoundLimit.x / thisScale.x) + (otherBoundLimit.x / otherScale.x));
+	if (thisPos.x < otherPos.x)
+	{
+		newPos.x = otherPos.x + otherBounds.min.x - thisBounds.max.x;
+	}
+	else
+	{
+		newPos.x = otherPos.x + otherBounds.max.x - thisBounds.min.x;
+	}
 
 	this->SetPosition(newPos);
 }

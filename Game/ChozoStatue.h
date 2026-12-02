@@ -30,8 +30,11 @@ private:
 	int currentHealth = maxHealth;
 
 	//Collisions
-	const float collisionCooldownLimit = 0.2f; // how long between detection collisions
+	const float collisionCooldownLimit = 0.75f; // how long between detection collisions
 	float currentcollisionCooldown = 0.0f; // cooldown to detect collisions
+
+	bool isColliding = false;
+	bool wasColliding = false;
 
 	//Animations
 	AnimationState currentAnimation = AnimationState::GREEN;

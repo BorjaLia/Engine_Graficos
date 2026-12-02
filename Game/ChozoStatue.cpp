@@ -24,6 +24,16 @@ void ChozoStatue::Update()
 		Reset();
 	}
 
+	if (currentcollisionCooldown > 0)
+	{
+		currentcollisionCooldown -= engine::Time::GetDeltaTime();
+
+		if (currentcollisionCooldown < 0) currentcollisionCooldown = 0;
+	}
+
+	wasColliding = isColliding;
+	isColliding = false;
+
 	engine::Sprite::Update();
 }
 
@@ -31,16 +41,13 @@ void ChozoStatue::OnCollision(engine::Entity2D* other)
 {
 	if (currentHealth <= 0) return;
 
-	if (currentcollisionCooldown > 0)
-	{
-		currentcollisionCooldown -= engine::Time::GetDeltaTime();
+	if (currentcollisionCooldown > 0) return;
 
-		if (currentcollisionCooldown < 0) currentcollisionCooldown = 0;
-		
-		return;
-	}
+	if (isColliding && wasColliding) return;
 
 	currentcollisionCooldown = collisionCooldownLimit;
+
+	isColliding = true;
 
 	std::cout << "ChozoStatue has taken a hit!" << std::endl;
 
