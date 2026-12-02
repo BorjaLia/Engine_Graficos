@@ -19,11 +19,6 @@ void engine::BaseGame::Run()
 
 	Initialize();
 
-	//for (Entity* e : *entities)
-	//{
-	//	e->Start();
-	//}
-
 	while (isRunning)
 	{
 		window.Update();
@@ -58,16 +53,6 @@ void engine::BaseGame::Initialize()
 	resourceManager->Initialize();
 	sceneManager->Initialize();
 	collisionManager->Initialize(&entities);
-	
-
-	//currentScene->Start();
-	
-	//Start();
-
-	//for (Entity* e : *entities)
-	//{
-	//	e->Initialize();
-	//}
 }
 
 void engine::BaseGame::Shutdown()
@@ -78,8 +63,3 @@ void engine::BaseGame::Shutdown()
 	renderer->Shutdown();
 	window.Shutdown();
 }
-
-//void engine::BaseGame::AddEntity(Entity* entity)
-//{
-//	entities.push_back(entity);
-//}
