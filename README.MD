@@ -4,7 +4,7 @@
 
 A custom C++ OpenGL graphics engine built as a dynamic library (`DLL`).
 Designed to be paired with a separate game executable (`EXE`).
-s
+
 ## Documentation
 
 * [Architecture & Core Types](docs/Architecture.md) — Engine subsystems, class hierarchy, math/data types, and memory ownership rules.
@@ -24,6 +24,7 @@ s
 * `engine::Window` — GLFW window interface for management, framebuffer resizing, and frame timing updates.
 * `engine::Renderer` — OpenGL buffer management, MVP/view/projection matrices, draw submission, and screen/world coordinate conversion.
 * `engine::Input` — Keyboard (`KeyCode`), mouse button (`MouseCode`), and screen/world cursor position queries.
+* `engine::ResourceManager` — Centralized caching and lifetime management for `Texture`, `Shader`, and `Material` assets.
 * `engine::SceneManager` — Scene registration, index-based loading, and deferred scene transitions.
 * `engine::CollisionManager` — AABB-vs-AABB and point-in-AABB collision checks, with corresponding callbacks.
 * `engine::Time` — Static utility for delta time and other time information.
