@@ -28,15 +28,6 @@
     <ClInclude Include="Game.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="BlueSquare.h">
-      <Filter>Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="PinkSquare.h">
-      <Filter>Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerSquare.h">
-      <Filter>Objects</Filter>
-    </ClInclude>
     <ClInclude Include="Player.h">
       <Filter>Objects\Player</Filter>
     </ClInclude>
@@ -59,15 +50,6 @@
   <ItemGroup>
     <ClCompile Include="Game.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BlueSquare.cpp">
-      <Filter>Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="PinkSquare.cpp">
-      <Filter>Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerSquare.cpp">
-      <Filter>Objects</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Objects\Player</Filter>

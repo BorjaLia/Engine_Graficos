@@ -3,14 +3,13 @@
 
 #include "Core.h"
 
-//#include <functional>
-#include <vector>
-
 namespace engine
 {
 	class ENGINE_API Shape : public Entity2D
 	{
-	private:
+	protected:
+
+		virtual void AddVertex(math::Vertex v) override;
 
 	public:
 

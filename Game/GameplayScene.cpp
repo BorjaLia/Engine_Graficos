@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "GameManager.h"
+#include "Triangle.h"
 
 void GameplayScene::Setup()
 {
@@ -46,4 +47,10 @@ void GameplayScene::Setup()
 	engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
 
 	enemy->SetTexture(enemyTex);
+
+	engine::Triangle* shape = CreateEntity<engine::Triangle>();
+
+	shape->SetPosition(math::Vector3(-20.0f, 10.0f, 0.0f));
+	shape->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+	//shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
 }

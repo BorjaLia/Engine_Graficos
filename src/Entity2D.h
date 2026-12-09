@@ -9,6 +9,8 @@ namespace engine
 	private:
 	protected:
 
+		virtual void AddVertex(math::Vertex v);
+
 		std::vector<unsigned int> indices;
 		std::vector<math::Vertex> vertices;
 
@@ -29,7 +31,6 @@ namespace engine
 
 		void Initialize() override;
 
-		void AddVertex(math::Vertex v);
 		void AddIndex(int i);
 		void SetIndex(std::vector<int> indices);
 
