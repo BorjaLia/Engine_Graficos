@@ -5,16 +5,17 @@
 
 namespace engine
 {
-	class ENGINE_API Polygon : public Shape
+	class ENGINE_API RegularPolygon : public Shape
 	{
-	protected:
 
-		int vertexAmount = 0;
+	private:
+
+		int sides;
 
 	public:
 
-		Polygon();
-		~Polygon();
+		RegularPolygon(int sides);
+		~RegularPolygon();
 
 		virtual void Initialize() override;
 	};

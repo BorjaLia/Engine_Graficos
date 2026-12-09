@@ -9,7 +9,10 @@ namespace engine
 	private:
 	protected:
 
-		virtual void AddVertex(math::Vertex v);
+		void AddVertex(math::Vertex v);
+
+		void AddIndex(int i);
+		void SetIndex(std::vector<int> indices);
 
 		std::vector<unsigned int> indices;
 		std::vector<math::Vertex> vertices;
@@ -30,9 +33,6 @@ namespace engine
 		~Entity2D();
 
 		void Initialize() override;
-
-		void AddIndex(int i);
-		void SetIndex(std::vector<int> indices);
 
 		void UpdateBufferData();
 

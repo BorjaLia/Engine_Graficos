@@ -34,7 +34,7 @@ namespace engine
 		int Initialize(Window& window);
 
 		void Update();
-		void Draw(unsigned int& vao, unsigned int& ibo, glm::mat4 trs, Material* material, int glDrawType = GL_TRIANGLES);
+		void Draw(unsigned int& vao, unsigned int& ibo, int indexCount, glm::mat4 trs, Material* material, int glDrawType = GL_TRIANGLES);
 		int Shutdown();
 
 		ENGINE_API math::Vector2 ScreenToWorld(math::Vector2 screenPos);

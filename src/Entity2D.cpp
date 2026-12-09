@@ -8,7 +8,7 @@ engine::Entity2D::Entity2D()
 	vbo = 0;
 	ibo = 0;
 	vao = 0;
-	trs = 0;
+	trs = glm::mat4();
 }
 
 engine::Entity2D::~Entity2D()
@@ -23,7 +23,12 @@ void engine::Entity2D::Initialize()
 
 void engine::Entity2D::Draw()
 {
-	Renderer::Get()->Draw(vao, ibo, trs, material);
+	if (this->material)
+	{
+		this->material->SetTint(tint);
+	}
+
+	Renderer::Get()->Draw(vao, ibo,indices.size(), trs, material);
 }
 
 void engine::Entity2D::Start()
@@ -79,19 +84,11 @@ void engine::Entity2D::SetScale(math::Vector3 scale)
 void engine::Entity2D::SetMaterial(Material& material)
 {
 	this->material = &material;
-	if (this->material)
-	{
-		this->material->SetTint(tint);
-	}
 }
 
 void engine::Entity2D::SetTint(utils::Color tint)
 {
 	this->tint = tint;
-	if (this->material)
-	{
-		this->material->SetTint(tint);
-	}
 }
 
 void engine::Entity2D::OnCollision(Entity2D* other)

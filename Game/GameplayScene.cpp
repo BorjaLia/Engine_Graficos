@@ -5,7 +5,12 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "GameManager.h"
+
 #include "Triangle.h"
+#include "Square.h"
+
+#include "RegularPolygon.h"
+#include "Polygon.h"
 
 void GameplayScene::Setup()
 {
@@ -52,5 +57,29 @@ void GameplayScene::Setup()
 
 	shape->SetPosition(math::Vector3(-20.0f, 10.0f, 0.0f));
 	shape->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	//shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
+	shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
+
+	shape->SetTint(utils::Color(0.0f,0.0f,1.0f,0.5f));
+
+
+	engine::RegularPolygon* regularPolygon = CreateEntity<engine::RegularPolygon>(5);
+
+	regularPolygon->SetPosition(math::Vector3(30.0f, 20.0f, 0.0f));
+	regularPolygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
+	regularPolygon->SetBounds(engine::Bounds(regularPolygon->GetScale() * 2.0f));
+
+	regularPolygon->SetTint(utils::Color(0.75f, 0.0f,0.75f, 0.5f));
+
+	engine::Polygon* polygon = CreateEntity<engine::Polygon>();
+
+	polygon->SetPosition(math::Vector3(-10.0f,-25.0f, 0.0f));
+	polygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
+	polygon->SetBounds(engine::Bounds(regularPolygon->GetScale() * 2.0f));
+
+	polygon->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
+
+	polygon->AddPoint(math::Vector2(-1.5f,1.0f));
+	polygon->AddPoint(math::Vector2(1.5f,1.0f));
+	polygon->AddPoint(math::Vector2(1.5f,-1.0f));
+	polygon->AddPoint(math::Vector2(-2.5f,-3.0f));
 }

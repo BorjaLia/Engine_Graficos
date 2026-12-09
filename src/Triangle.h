@@ -7,8 +7,6 @@ namespace engine
 {
 	class ENGINE_API Triangle : public Shape
 	{
-	protected:
-
 	public:
 		
 		Triangle();
