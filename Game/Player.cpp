@@ -43,25 +43,7 @@ void Player::Update()
 		engine::SceneManager::Get()->LoadScene(0);
 	}
 
-	bool pressingChangeKey = engine::Input::Get()->IsKeyPressed(engine::KeyCode::G);
-
-	if (pressingChangeKey && !changingMode)
-	{
-		std::cout << "Changed mode!" << std::endl;
-		physicsMode = !physicsMode;
-	}
-	changingMode = pressingChangeKey;
-
 	engine::Sprite::Update();
-
-	if (isRunning && !wasRunning)
-	{
-		animation.SetSpeed(runMultiplier);
-	}
-	else if (!isRunning && !wasRunning)
-	{
-		animation.SetSpeed(1.0f);
-	}
 
 	wasRunning = isRunning;
 
@@ -69,17 +51,12 @@ void Player::Update()
 	isMoving = false;
 
 	Teleport();
+	
+	GetInputs();
 
-	if (physicsMode)
-	{
-		PhysicsUpdate();
-	}
-	else
-	{
-		Move();
-	}
+	Move();
 
-	UpdateVisuals();
+	UpdateAnimation();
 }
 
 void Player::OnCollision(engine::Entity2D* other)
@@ -111,18 +88,26 @@ void Player::Teleport()
 	isTeleporting = queueTeleport;
 }
 
-void Player::UpdateVisuals()
+void Player::UpdateAnimation()
 {
+
+	if (isRunning && !wasRunning)
+	{
+		animation.SetSpeed(runMultiplier);
+	}
+	else if (!isRunning && !wasRunning)
+	{
+		animation.SetSpeed(1.0f);
+	}
+
 	isMoving = (dir != math::Vector3::zero());
 
 	if (isMoving && !wasMoving)
 	{
-		//std::cout << "Changed anim!" << std::endl;
 		SetAnimation(animations[1]);
 	}
 	else if (!isMoving && wasMoving)
 	{
-		//std::cout << "Changed anim!" << std::endl;
 		SetAnimation(animations[0]);
 	}
 
@@ -132,7 +117,7 @@ void Player::UpdateVisuals()
 	}
 }
 
-void Player::Move()
+void Player::GetInputs()
 {
 	dir = math::Vector3::zero();
 
@@ -142,53 +127,14 @@ void Player::Move()
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
 
 	isRunning = engine::Input::Get()->IsKeyPressed(engine::KeyCode::LeftShift);
+}
 
-	this->SetPosition(this->GetPosition() + (dir * walkForce * (isRunning ? runMultiplier : 1.0f) * engine::Time::GetDeltaTime()));
+void Player::Move()
+{
+	this->SetPosition(this->GetPosition() + (dir * walkSpeed * (isRunning ? runMultiplier : 1.0f) * engine::Time::GetDeltaTime()));
 }
 
 void Player::ShowPosition()
 {
 	std::cout << "Position: " << this->GetPosition().ToString() << std::endl;
-}
-
-void Player::PhysicsUpdate()
-{
-	float deltaTime = engine::Time::GetDeltaTime();
-
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) accel.x -= walkForce * deltaTime;
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) accel.x += walkForce * deltaTime;
-
-	accel.x *= 0.85f;
-
-	if (accel.x > -0.05f && accel.x < 0.05f) accel.x = 0.0f;
-
-	accel.y -= gravity * deltaTime;
-
-	math::Vector3 currentPos = this->GetPosition();
-	math::Vector3 nextPos = currentPos + (accel * deltaTime);
-
-	if (nextPos.y <= lowerLimit)
-	{
-		nextPos.y = lowerLimit;
-		accel.y = 0.0f;
-		isGrounded = true;
-		jumpQueue = false;
-	}
-	else
-	{
-		isGrounded = false;
-	}
-
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space)) jumpQueue = true;
-
-	if (isGrounded && jumpQueue)
-	{
-		accel.y = jumpForce;
-		isGrounded = false;
-		jumpQueue = false;
-	}
-
-	this->SetPosition(this->GetPosition() + (accel * deltaTime));
-
-	dir = accel;
 }

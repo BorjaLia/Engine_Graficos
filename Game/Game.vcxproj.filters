@@ -23,6 +23,9 @@
     <Filter Include="Objects\Enemy">
       <UniqueIdentifier>{bedceb00-ea2f-458c-8eac-9c1fb4f7908b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Objects\PhysicsPlayer">
+      <UniqueIdentifier>{53b58ac8-6d40-402b-9bf9-756ea6792ec7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game.h">
@@ -45,6 +48,9 @@
     </ClInclude>
     <ClInclude Include="Enemy.h">
       <Filter>Objects\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsPlayer.h">
+      <Filter>Objects\PhysicsPlayer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -71,6 +77,9 @@
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
       <Filter>Objects\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysicsPlayer.cpp">
+      <Filter>Objects\PhysicsPlayer</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

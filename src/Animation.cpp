@@ -35,16 +35,15 @@ void engine::Animation::SetLength(float lenght)
 void engine::Animation::SetSpeed(float speed)
 {
 	this->speed = speed;
-	frameLength = (animLength / speed) / frames.size();
 }
 
 void engine::Animation::Update()
 {
-	currentTime += Time::GetDeltaTime();
+	currentTime += static_cast<float>(Time::GetDeltaTime() * speed);
 
-	while (currentTime > animLength / speed)
+	while (currentTime > animLength)
 	{
-		currentTime -= animLength / speed;
+		currentTime -= animLength;
 	}
 
 	currentFrame = static_cast<int>(currentTime / frameLength);
@@ -78,7 +77,7 @@ void engine::Animation::AddFrame(math::Rect rect, math::Vector2 textureSize)
 
 	frames.push_back(frame);
 
-	frameLength = (animLength / speed) / frames.size();
+	frameLength = animLength / frames.size();
 
 	if (frameLength <= 0.0f)
 	{

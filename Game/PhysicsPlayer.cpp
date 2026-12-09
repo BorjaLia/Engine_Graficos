@@ -1,4 +1,4 @@
-#include "Player.h"
+#include "PhysicsPlayer.h"
 
 #include "Input.h"
 #include "Window.h"
@@ -12,18 +12,18 @@
 
 #include <iostream>
 
-Player::Player()
+PhysicsPlayer::PhysicsPlayer()
 {
 	dir = { 0.0f,0.0f,0.0f };
 	animations.clear();
 }
 
-Player::~Player()
+PhysicsPlayer::~PhysicsPlayer()
 {
 
 }
 
-void Player::Start()
+void PhysicsPlayer::Start()
 {
 	engine::Sprite::Start();
 
@@ -36,7 +36,7 @@ void Player::Start()
 	SetAnimation(animations[0]);
 }
 
-void Player::Update()
+void PhysicsPlayer::Update()
 {
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Escape))
 	{
@@ -82,7 +82,7 @@ void Player::Update()
 	UpdateVisuals();
 }
 
-void Player::OnCollision(engine::Entity2D* other)
+void PhysicsPlayer::OnCollision(engine::Entity2D* other)
 {
 	std::cout << "Player collided with something" << std::endl;
 
@@ -90,12 +90,12 @@ void Player::OnCollision(engine::Entity2D* other)
 	this->dir = newDir;
 }
 
-void Player::AddAnimation(const engine::Animation& animation)
+void PhysicsPlayer::AddAnimation(const engine::Animation& animation)
 {
 	animations.push_back(animation);
 }
 
-void Player::Teleport()
+void PhysicsPlayer::Teleport()
 {
 	queueTeleport = engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::Button0);
 
@@ -111,7 +111,7 @@ void Player::Teleport()
 	isTeleporting = queueTeleport;
 }
 
-void Player::UpdateVisuals()
+void PhysicsPlayer::UpdateVisuals()
 {
 	isMoving = (dir != math::Vector3::zero());
 
@@ -132,7 +132,7 @@ void Player::UpdateVisuals()
 	}
 }
 
-void Player::Move()
+void PhysicsPlayer::Move()
 {
 	dir = math::Vector3::zero();
 
@@ -146,12 +146,12 @@ void Player::Move()
 	this->SetPosition(this->GetPosition() + (dir * walkForce * (isRunning ? runMultiplier : 1.0f) * engine::Time::GetDeltaTime()));
 }
 
-void Player::ShowPosition()
+void PhysicsPlayer::ShowPosition()
 {
 	std::cout << "Position: " << this->GetPosition().ToString() << std::endl;
 }
 
-void Player::PhysicsUpdate()
+void PhysicsPlayer::PhysicsUpdate()
 {
 	float deltaTime = engine::Time::GetDeltaTime();
 

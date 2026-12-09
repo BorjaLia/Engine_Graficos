@@ -15,7 +15,6 @@ public:
 
 	void AddAnimation(const engine::Animation& animation);
 
-	const bool IsGrounded() const { return isGrounded; };
 	const math::Vector2 GetDir() const { return dir; };
 
 private:
@@ -30,34 +29,20 @@ private:
 	bool wasMoving = false;
 
 	void Move();
+	
+	void GetInputs();
+
 	void Teleport();
 
-	void UpdateVisuals();
+	void UpdateAnimation();
 
 	void ShowPosition();
+
+	float walkSpeed = 25.0f;
 
 	float runMultiplier = 1.75f;
 
 	math::Vector3 dir;
 
 	std::vector<engine::Animation> animations;
-
-	//test 
-
-	bool changingMode = false;
-
-	void PhysicsUpdate();
-
-	bool physicsMode = false;
-
-	float gravity = 1.0f;
-	float lowerLimit = -0.8f;
-
-	float walkForce = 25.0f;
-	float jumpForce = 1.0f;
-
-	bool isGrounded = false;
-	bool jumpQueue = false;
-
-	math::Vector3 accel;
 };

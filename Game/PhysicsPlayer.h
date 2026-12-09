@@ -2,11 +2,11 @@
 
 #include "Sprite.h"
 
-class Player : public engine::Sprite
+class PhysicsPlayer : public engine::Sprite
 {
 public:
-	Player();
-	~Player();
+	PhysicsPlayer();
+	~PhysicsPlayer();
 
 	void Start() override;
 	void Update() override;
