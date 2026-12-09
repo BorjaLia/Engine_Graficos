@@ -2,76 +2,86 @@
 #include <iostream>
 //#include "tinyxml2.h"
 
-using namespace engine;
-
-TileMap::TileMap() {}
-TileMap::~TileMap() {}
-
-void engine::TileMap::Initialize()
+engine::TileMap::TileMap()
 {
 
 }
 
-const Tile& TileMap::tile(unsigned int uiId) 
+engine::TileMap::~TileMap() 
 {
-	Tile* NoTile = nullptr;
 
-	for (int i = 0; i < tiles.size(); i++) {
-		if (uiId == tiles[i].getId()) {
+}
+
+void engine::TileMap::Initialize()
+{
+	engine::Entity2D::Initialize();
+}
+
+const engine::Tile& engine::TileMap::tile(unsigned int uiId)
+{
+	engine::Tile* NoTile = nullptr;
+
+	for (int i = 0; i < tiles.size(); i++)
+	{
+		if (uiId == tiles[i].getId())
+		{
 			return tiles[i];
 		}
 	}
 	return *NoTile;
 }
 
-void TileMap::setMapTileId(int layer, unsigned int uiCol, unsigned int uiRow, unsigned int uiId) 
+void engine::TileMap::setMapTileId(int layer, unsigned int uiCol, unsigned int uiRow, unsigned int uiId)
 {
 	_tileMapGrid[layer][uiCol][uiRow] = tile(uiId);
 }
 
-void TileMap::setTile(const Tile& rkTile)
+void engine::TileMap::setTile(const engine::Tile& rkTile)
 {
 	tiles.push_back(rkTile);
 }
 
-void TileMap::setTileDimensions(float tileWidth, float tileHeight) 
+void engine::TileMap::setTileDimensions(float tileWidth, float tileHeight)
 {
 	_tileWidth = tileWidth;
 	_tileHeight = tileHeight;
 }
 
-void TileMap::setDimensions(float width, float height)
+void engine::TileMap::setDimensions(float width, float height)
 {
 	_width = width;
 	_height = height;
 
 	//creo la grilla bidimensional para guardar la posicion de cada tile igual que en el editor
-	Tile** tileMap;
-	tileMap = new Tile * [_height];
-	for (int i = 0; i < _height; i++) {
-		tileMap[i] = new Tile[_width];
+	engine::Tile** tileMap;
+	tileMap = new engine::Tile * [_height];
+	for (int i = 0; i < _height; i++)
+	{
+		for (int j = 0; j < _width; j++)
+		{
+			tileMap[i*j] = new engine::Tile;
+		}
 	}
 	_tileMapGrid.push_back(tileMap);
 }
 
-void TileMap::setTexture(Texture& rkTexture)
+void engine::TileMap::Draw()
 {
-	_texture = &rkTexture;
-}
-
-void TileMap::Draw()
-{
-	renderer.setCurrentTexture(_texture);
+	//renderer.setCurrentTexture(_texture);
 
 	float mapWidth = -(_width * _tileWidth) / 2;
 	float mapHeight = (_height * _tileHeight) / 2;
 
-	for (int i = 0; i < _tileMapGrid.size(); i++) {
-		for (int y = 0; y < _height; y++) {
-			for (int x = 0; x < _width; x++) {
-				if (_tileMapGrid[i][y][x].getId() != NULL) {
-					_tileMapGrid[i][y][x].SetPosition(mapWidth + (_tileWidth * x), mapHeight - (_tileHeight * y), 0);
-					_tileMapGrid[i][y][x].Draw(rkRenderer);
+	for (int i = 0; i < _tileMapGrid.size(); i++)
+	{
+		for (int y = 0; y < _height; y++)
+		{
+			for (int x = 0; x < _width; x++)
+			{
+				if (_tileMapGrid[i][y][x].getId() != NULL)
+				{
+					_tileMapGrid[i][y][x].SetPosition(math::Vector3(mapWidth + (_tileWidth * x), mapHeight - (_tileHeight * y), 0));
+					_tileMapGrid[i][y][x].Draw();
 				}
 			}
 		}
@@ -195,7 +205,7 @@ void TileMap::Draw()
 //	return true;
 //}
 
-void TileMap::checkCollision(Entity2D& object) 
+void engine::TileMap::checkCollision(engine::Entity2D& object)
 {
 	convertedPosX = object.GetPosition().x + (_width / 2) * _tileWidth;
 	convertedPosY = object.GetPosition().y - (_height / 2) * _tileHeight;
@@ -218,24 +228,28 @@ void TileMap::checkCollision(Entity2D& object)
 	if (bottom_tile >= _height)
 		bottom_tile = _height - 1;
 
-	for (int i = left_tile; i <= right_tile; i++) {
+	for (int i = left_tile; i <= right_tile; i++)
+	{
 
-		for (int j = top_tile; j <= bottom_tile; j++) {
+		for (int j = top_tile; j <= bottom_tile; j++)
+		{
 
-			for (int k = 0; k < _tileMapGrid.size(); k++) {
+			for (int k = 0; k < _tileMapGrid.size(); k++)
+			{
 				//cout << "caminable " << "[" << k << "]" << "[" << j << "]" << "[" << i << "] : "<< _tileMapGrid[k][j][i].isWalkable() << endl; // true == 1  ; false == 0
 				//cout << true << endl;
-				if (!_tileMapGrid[k][j][i].isWalkable()) {
+				if (!_tileMapGrid[k][j][i].isWalkable())
+				{
 
-					if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalRight ||
-						_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalLeft)
-						object.returnToPreviusPosH();
+					//if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalRight ||
+					//	_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalLeft)
+					//	object.returnToPreviusPosH();
 
-					if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionVerticalUp)
-						object.returnToPreviusPos(object.posX(), object.previusPosY() + 0.2);
+					//if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionVerticalUp)
+					//	object.returnToPreviusPos(object.posX(), object.previusPosY() + 0.2);
 
-					else if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionVerticalDown)
-						object.returnToPreviusPos(object.posX(), object.previusPosY() - 0.2);
+					//else if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionVerticalDown)
+					//	object.returnToPreviusPos(object.posX(), object.previusPosY() - 0.2);
 				}
 			}
 		}

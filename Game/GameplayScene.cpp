@@ -12,74 +12,94 @@
 #include "RegularPolygon.h"
 #include "Polygon.h"
 
+#include "TileMap.h"
+
 void GameplayScene::Setup()
 {
 	GameManager* manager = CreateEntity<GameManager>();
 
-	Player* player = CreateEntity<Player>();
+	{
+		Player* player = CreateEntity<Player>();
 
-	player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
-	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	player->SetBounds(engine::Bounds(player->GetScale() * 2.0f));
+		player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
+		player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		player->SetBounds(engine::Bounds(player->GetScale() * 2.0f));
 
-	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
-	player->SetTexture(playerTex);
-	
-
-	engine::Animation idleAnim = engine::Animation(0.5f);
-
-	idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
-
-	player->AddAnimation(idleAnim);
-
-	engine::Animation runAnim = engine::Animation(1.5f);
-
-	runAnim.AddFrames(
-		math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(1200.0f, 1233.0f)),
-		math::Vector2(1200.0f, 1233.0f),
-		math::Vector2(6.0f, 5.0f)
-	);
-
-	player->AddAnimation(runAnim);
+		engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
+		player->SetTexture(playerTex);
 
 
-	Enemy* enemy = CreateEntity<Enemy>();
+		engine::Animation idleAnim = engine::Animation(0.5f);
 
-	enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
-	enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	enemy->SetBounds(engine::Bounds(enemy->GetScale() * 2.0f));
+		idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
 
-	engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
+		player->AddAnimation(idleAnim);
 
-	enemy->SetTexture(enemyTex);
+		engine::Animation runAnim = engine::Animation(1.5f);
 
-	engine::Triangle* shape = CreateEntity<engine::Triangle>();
+		runAnim.AddFrames(
+			math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(1200.0f, 1233.0f)),
+			math::Vector2(1200.0f, 1233.0f),
+			math::Vector2(6.0f, 5.0f)
+		);
 
-	shape->SetPosition(math::Vector3(-20.0f, 10.0f, 0.0f));
-	shape->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
+		player->AddAnimation(runAnim);
+	}
 
-	shape->SetTint(utils::Color(0.0f,0.0f,1.0f,0.5f));
+	{
+		Enemy* enemy = CreateEntity<Enemy>();
 
+		enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
+		enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		enemy->SetBounds(engine::Bounds(enemy->GetScale() * 2.0f));
 
-	engine::RegularPolygon* regularPolygon = CreateEntity<engine::RegularPolygon>(5);
+		engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
 
-	regularPolygon->SetPosition(math::Vector3(30.0f, 20.0f, 0.0f));
-	regularPolygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
-	regularPolygon->SetBounds(engine::Bounds(regularPolygon->GetScale() * 2.0f));
+		enemy->SetTexture(enemyTex);
 
-	regularPolygon->SetTint(utils::Color(0.75f, 0.0f,0.75f, 0.5f));
+		engine::Triangle* shape = CreateEntity<engine::Triangle>();
 
-	engine::Polygon* polygon = CreateEntity<engine::Polygon>();
+		shape->SetPosition(math::Vector3(-20.0f, 10.0f, 0.0f));
+		shape->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
 
-	polygon->SetPosition(math::Vector3(-10.0f,-25.0f, 0.0f));
-	polygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
-	polygon->SetBounds(engine::Bounds(regularPolygon->GetScale() * 2.0f));
+		shape->SetTint(utils::Color(0.0f, 0.0f, 1.0f, 0.5f));
+	}
 
-	polygon->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
+	{
+		engine::RegularPolygon* regularPolygon = CreateEntity<engine::RegularPolygon>(5);
 
-	polygon->AddPoint(math::Vector2(-1.5f,1.0f));
-	polygon->AddPoint(math::Vector2(1.5f,1.0f));
-	polygon->AddPoint(math::Vector2(1.5f,-1.0f));
-	polygon->AddPoint(math::Vector2(-2.5f,-3.0f));
+		regularPolygon->SetPosition(math::Vector3(30.0f, 20.0f, 0.0f));
+		regularPolygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
+		regularPolygon->SetBounds(engine::Bounds(regularPolygon->GetScale() * 2.0f));
+
+		regularPolygon->SetTint(utils::Color(0.75f, 0.0f, 0.75f, 0.5f));
+	}
+
+	{
+		engine::Polygon* polygon = CreateEntity<engine::Polygon>();
+
+		polygon->SetPosition(math::Vector3(-10.0f, -25.0f, 0.0f));
+		polygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
+		polygon->SetBounds(engine::Bounds(polygon->GetScale() * 2.0f));
+
+		polygon->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
+
+		polygon->AddPoint(math::Vector2(-1.5f, 1.0f));
+		polygon->AddPoint(math::Vector2(1.5f, 1.0f));
+		polygon->AddPoint(math::Vector2(1.5f, -1.0f));
+		polygon->AddPoint(math::Vector2(-2.5f, -3.0f));
+	}
+
+	{
+		engine::TileMap* tilemap = CreateEntity<engine::TileMap>();
+
+		tilemap->SetPosition(math::Vector3(-10.0f, -25.0f, 0.0f));
+		tilemap->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
+		tilemap->SetBounds(engine::Bounds(tilemap->GetScale() * 2.0f));
+
+		tilemap->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
+
+		tilemap->SetMaterial(engine::ResourceManager::Get()->GetDefaultTextureMaterial());
+	}
 }

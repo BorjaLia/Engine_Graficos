@@ -20,8 +20,6 @@ namespace engine
 		void setDimensions(float width, float heigth);
 		void setTileDimensions(float tileWidth, float tileHeigth);
 
-		void setTexture(Texture& rkTexture);
-
 		void Draw() override;
 
 		//bool importTileMap(std::string filePath, Renderer& rkRenderer);
