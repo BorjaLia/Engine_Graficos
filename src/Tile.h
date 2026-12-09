@@ -21,13 +21,15 @@ namespace engine
 
 		static void* operator new(std::size_t size)
 		{
-			return malloc(size);
-		};
+			void* ptr = ::operator new(size);
+			return ptr;
+		}
 
 		static void* operator new[](std::size_t size)
-		{ 
-			return malloc(size);
-		};
+		{
+			void* ptr = ::operator new[](size);
+			return ptr;
+		}
 
 		unsigned int _id;
 		bool _walkable;
