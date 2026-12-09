@@ -3,7 +3,7 @@
 
 engine::Entity2D::Entity2D()
 {
-	AABB = Bounds(math::Vector3(-1.0f,-1.0f,-1.0f), math::Vector3(1.0f, 1.0f, 1.0f));
+	AABB = Bounds(math::Vector3(-1.0f, -1.0f, -1.0f), math::Vector3(1.0f, 1.0f, 1.0f));
 	material = nullptr;
 	vbo = 0;
 	ibo = 0;
@@ -54,7 +54,7 @@ void engine::Entity2D::SetIndex(std::vector<int> indices)
 
 void engine::Entity2D::UpdateBufferData()
 {
-	renderer->UpdateBuffers(vertices,&vbo);
+	renderer->UpdateBuffers(vertices, &vbo);
 }
 
 void engine::Entity2D::SetPosition(math::Vector3 position)
@@ -79,6 +79,19 @@ void engine::Entity2D::SetScale(math::Vector3 scale)
 void engine::Entity2D::SetMaterial(Material& material)
 {
 	this->material = &material;
+	if (this->material)
+	{
+		this->material->SetTint(tint);
+	}
+}
+
+void engine::Entity2D::SetTint(utils::Color tint)
+{
+	this->tint = tint;
+	if (this->material)
+	{
+		this->material->SetTint(tint);
+	}
 }
 
 void engine::Entity2D::OnCollision(Entity2D* other)

@@ -46,15 +46,15 @@ namespace engine
 		void SetMaterial(Material& material);
 		Material* GetMaterial() const { return material; }
 
+		utils::Color GetTint() { return tint; }
+		void SetTint(utils::Color tint);
+
 		virtual void OnCollision(Entity2D* other);
 
 		void UpdateTransform();
 		void UpdateBounds();
 
 		virtual void Draw() override;
-
-		inline utils::Color GetTint() { return tint; }
-		inline void SetTint(utils::Color tint) { this->tint = tint; }
 
 
 		// Inherited via Entity
