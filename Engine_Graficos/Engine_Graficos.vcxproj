@@ -42,6 +42,8 @@
     <ClCompile Include="..\src\Sprite.cpp" />
     <ClCompile Include="..\src\Square.cpp" />
     <ClCompile Include="..\src\Texture.cpp" />
+    <ClCompile Include="..\src\Tile.cpp" />
+    <ClCompile Include="..\src\TileMap.cpp" />
     <ClCompile Include="..\src\Triangle.cpp" />
     <ClCompile Include="..\src\vendor\stb\stb_image.cpp" />
     <ClCompile Include="..\src\Window.cpp" />
@@ -75,6 +77,8 @@
     <ClInclude Include="..\src\Sprite.h" />
     <ClInclude Include="..\src\Square.h" />
     <ClInclude Include="..\src\Texture.h" />
+    <ClInclude Include="..\src\Tile.h" />
+    <ClInclude Include="..\src\TileMap.h" />
     <ClInclude Include="..\src\Triangle.h" />
     <ClInclude Include="..\src\UVCoords.h" />
     <ClInclude Include="..\src\Vector2.h" />

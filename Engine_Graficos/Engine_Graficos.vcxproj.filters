@@ -107,6 +107,9 @@
     <Filter Include="Entity\Entity2D\Shape\Polygon">
       <UniqueIdentifier>{4d7d9263-2b00-42f2-86f1-9f61c3ba900e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Entity\Entity2D\TileMap">
+      <UniqueIdentifier>{3f61c62e-73bc-4873-990a-bf7b6eecc4ef}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\BaseGame.cpp">
@@ -186,6 +189,12 @@
     </ClCompile>
     <ClCompile Include="..\src\Polygon.cpp">
       <Filter>Entity\Entity2D\Shape\Polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\TileMap.cpp">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Tile.cpp">
+      <Filter>Entity\Entity2D\TileMap</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -296,6 +305,12 @@
     </ClInclude>
     <ClInclude Include="..\src\Polygon.h">
       <Filter>Entity\Entity2D\Shape\Polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\TileMap.h">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Tile.h">
+      <Filter>Entity\Entity2D\TileMap</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
