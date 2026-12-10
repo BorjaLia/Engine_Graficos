@@ -13,6 +13,7 @@ engine::CollisionManager* engine::CollisionManager::Get()
 
 void engine::CollisionManager::Initialize(std::vector<engine::Entity*>* entities)
 {
+
 }
 
 void engine::CollisionManager::Update()

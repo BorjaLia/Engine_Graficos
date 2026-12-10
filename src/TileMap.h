@@ -8,41 +8,39 @@ namespace engine
 	class ENGINE_API TileMap : public Entity2D
 	{
 	public:
+
 		TileMap();
 		~TileMap();
 
+		Tile* GetTile(unsigned int id);
+
+		void SetDimensions(math::Vector2 size);
+		void SetTileDimensions(math::Vector2 size);
+
 		void Initialize() override;
-
-		const Tile& tile(unsigned int uiId);
-		void setTile(const Tile& rkTile);
-		void setMapTileId(int layer, unsigned int uiCol, unsigned int uiRow, unsigned int uiId);
-
-		void setDimensions(float width, float heigth);
-		void setTileDimensions(float tileWidth, float tileHeigth);
-
+		void Start() override;
+		void Update() override;
 		void Draw() override;
 
 		//bool importTileMap(std::string filePath, Renderer& rkRenderer);
-		void checkCollision(Entity2D& object);
+		virtual void OnCollision(Entity2D* other);
 
 	private:
+
+		void InitializeTiles();
+		void StartTiles();
+		void UpdateTiles();
+		void DrawTiles();
+
 		std::vector<Tile> tiles;
-		std::vector<Tile**> _tileMapGrid;
+		std::vector<std::vector<Tile*>> tileMapGrid;
+		
+		math::Vector2 tileSize;
+		math::Vector2 tileMapSize;
 
-		unsigned int _width;
-		unsigned int _height;
-
-		float _tileWidth;
-		float _tileHeight;
-
-		Texture* _texture;
-
-		float _imageWidth;
-		float _imageHeight;
+		Texture* textureAtlas;
 
 		float convertedPosX;
 		float convertedPosY;
-
-		std::string _imagePath;
 	};
 }

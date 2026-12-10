@@ -7,13 +7,14 @@ namespace engine
 	{
 	public:
 
-
 		Tile();
 		~Tile();
-		bool isWalkable();
-		void walkability(bool bWalkable);
-		unsigned int getId();
-		void setId(unsigned int id);
+
+		bool HasCollision() { return hasCollision; };
+		void SetCollision(bool collision) { hasCollision = collision; };
+
+		unsigned int GetId();
+		void SetId(unsigned int id);
 
 	private:
 
@@ -31,8 +32,8 @@ namespace engine
 			return ptr;
 		}
 
-		unsigned int _id;
-		bool _walkable;
+		unsigned int id;
+		bool hasCollision;
 	};
 
 }

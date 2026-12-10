@@ -7,87 +7,145 @@ engine::TileMap::TileMap()
 
 }
 
-engine::TileMap::~TileMap() 
+engine::TileMap::~TileMap()
 {
 
 }
 
 void engine::TileMap::Initialize()
 {
+	InitializeTiles();
 	engine::Entity2D::Initialize();
 }
 
-const engine::Tile& engine::TileMap::tile(unsigned int uiId)
+void engine::TileMap::Start()
 {
-	engine::Tile* NoTile = nullptr;
+	StartTiles();
+	engine::Entity2D::Start();
+}
 
+void engine::TileMap::Update()
+{
+	UpdateTiles();
+	engine::Entity2D::Update();
+}
+
+engine::Tile* engine::TileMap::GetTile(unsigned int id)
+{
 	for (int i = 0; i < tiles.size(); i++)
 	{
-		if (uiId == tiles[i].getId())
+		if (id == tiles[i].GetId())
 		{
-			return tiles[i];
+			return &tiles[i];
 		}
 	}
-	return *NoTile;
+
+	return nullptr;
 }
 
-void engine::TileMap::setMapTileId(int layer, unsigned int uiCol, unsigned int uiRow, unsigned int uiId)
+void engine::TileMap::SetDimensions(math::Vector2 size)
 {
-	_tileMapGrid[layer][uiCol][uiRow] = tile(uiId);
-}
+	this->tileMapSize = size;
 
-void engine::TileMap::setTile(const engine::Tile& rkTile)
-{
-	tiles.push_back(rkTile);
-}
+	int currentId = 0;
 
-void engine::TileMap::setTileDimensions(float tileWidth, float tileHeight)
-{
-	_tileWidth = tileWidth;
-	_tileHeight = tileHeight;
-}
-
-void engine::TileMap::setDimensions(float width, float height)
-{
-	_width = width;
-	_height = height;
-
-	//creo la grilla bidimensional para guardar la posicion de cada tile igual que en el editor
-	engine::Tile** tileMap;
-	tileMap = new engine::Tile * [_height];
-	for (int i = 0; i < _height; i++)
+	for (int i = 0; i < size.y; i++)
 	{
-		for (int j = 0; j < _width; j++)
+		std::vector<engine::Tile*> tiles;
+
+		for (int j = 0; j < size.x; j++)
 		{
-			tileMap[i*j] = new engine::Tile;
+			Tile* tile = new Tile();
+
+			tile->SetId(currentId++);
+
+			tile->SetPosition(math::Vector2(i,j));
+			tile->SetScale(tileSize);
+			tile->SetBounds(tile->GetScale() * 2.0f);
+
+			tiles.push_back(tile);
 		}
+
+		tileMapGrid.push_back(tiles);
 	}
-	_tileMapGrid.push_back(tileMap);
+}
+
+void engine::TileMap::SetTileDimensions(math::Vector2 size)
+{
+	tileSize = size;
 }
 
 void engine::TileMap::Draw()
 {
 	//renderer.setCurrentTexture(_texture);
 
-	float mapWidth = -(_width * _tileWidth) / 2;
-	float mapHeight = (_height * _tileHeight) / 2;
 
-	for (int i = 0; i < _tileMapGrid.size(); i++)
-	{
-		for (int y = 0; y < _height; y++)
-		{
-			for (int x = 0; x < _width; x++)
-			{
-				if (_tileMapGrid[i][y][x].getId() != NULL)
-				{
-					_tileMapGrid[i][y][x].SetPosition(math::Vector3(mapWidth + (_tileWidth * x), mapHeight - (_tileHeight * y), 0));
-					_tileMapGrid[i][y][x].Draw();
-				}
-			}
-		}
-	}
+	DrawTiles();
+
+	//float mapWidth = -(tileMapSize.x * tileSize.x) / 2;
+	//float mapHeight = (tileMapSize.y * tileSize.y) / 2;
+
+	//for (int i = 0; i < tileMapGrid.size(); i++)
+	//{
+	//	for (int y = 0; y < tileMapSize.y; y++)
+	//	{
+	//		for (int x = 0; x < tileMapSize.y; x++)
+	//		{
+	//			if (tileMapGrid[i][y][x].GetId() != NULL)
+	//			{
+	//				tileMapGrid[i][y][x].SetPosition(math::Vector3(mapWidth + (tileSize.x * x), mapHeight - (tileSize.y * y), 0));
+	//				tileMapGrid[i][y][x].Draw();
+	//			}
+	//		}
+	//	}
+	//}
 
 }
+
+void engine::TileMap::InitializeTiles()
+{
+	for (int i = 0; i < tileMapGrid.size(); i++)
+	{
+		for (int j = 0; j < tileMapGrid[i].size(); j++)
+		{
+			tileMapGrid[i][j]->Initialize();
+		}
+	}
+}
+
+void engine::TileMap::StartTiles()
+{
+	for (int i = 0; i < tileMapGrid.size(); i++)
+	{
+		for (int j = 0; j < tileMapGrid[i].size(); j++)
+		{
+			tileMapGrid[i][j]->Start();
+		}
+	}
+}
+
+void engine::TileMap::UpdateTiles()
+{
+	for (int i = 0; i < tileMapGrid.size(); i++)
+	{
+		for (int j = 0; j < tileMapGrid[i].size(); j++)
+		{
+			tileMapGrid[i][j]->Update();
+		}
+	}
+}
+
+void engine::TileMap::DrawTiles()
+{
+	for (int i = 0; i < tileMapGrid.size(); i++)
+	{
+		for (int j = 0; j < tileMapGrid[i].size(); j++)
+		{
+			tileMapGrid[i][j]->Draw();
+		}
+	}
+}
+
 
 //bool TileMap::importTileMap(std::string filePath, Renderer& rkRenderer) {
 //	tinyxml2::XMLDocument doc; //guarda el documento
@@ -100,8 +158,8 @@ void engine::TileMap::Draw()
 //	tinyxml2::XMLElement* mapNode = doc.FirstChildElement("map");
 //	if (mapNode == nullptr)
 //		return false;
-//	setDimensions(mapNode->FloatAttribute("width"), mapNode->FloatAttribute("height"));				// Get width and heigth for
-//	setTileDimensions(mapNode->FloatAttribute("tilewidth"), mapNode->FloatAttribute("tileheight")); // the map and the tiles
+//	SetDimensions(mapNode->FloatAttribute("width"), mapNode->FloatAttribute("height"));				// Get width and heigth for
+//	SetTileDimensions(mapNode->FloatAttribute("tilewidth"), mapNode->FloatAttribute("tileheight")); // the map and the tiles
 //
 //	// Loading Tilset element
 //	tinyxml2::XMLElement* pTileset = mapNode->FirstChildElement("tileset");
@@ -191,7 +249,7 @@ void engine::TileMap::Draw()
 //			for (int y = 0; y < _height; y++) {
 //				for (int x = 0; x < _width; x++) {
 //					if (tileGids[gid] != 0)
-//						setMapTileId(layerCount, y, x, tileGids[gid]);
+//						SetMapTileId(layerCount, y, x, tileGids[gid]);
 //					gid++;
 //				}
 //			}
@@ -205,28 +263,28 @@ void engine::TileMap::Draw()
 //	return true;
 //}
 
-void engine::TileMap::checkCollision(engine::Entity2D& object)
+void engine::TileMap::OnCollision(Entity2D* other)
 {
-	convertedPosX = object.GetPosition().x + (_width / 2) * _tileWidth;
-	convertedPosY = object.GetPosition().y - (_height / 2) * _tileHeight;
+	convertedPosX = other->GetPosition().x + (tileMapSize.x / 2) * tileSize.x;
+	convertedPosY = other->GetPosition().y - (tileMapSize.y / 2) * tileSize.y;
 
-	int left_tile = convertedPosX / _tileWidth;
-	int right_tile = (convertedPosX + object.GetScale().x) / _tileWidth;
+	int left_tile = convertedPosX / tileSize.x;
+	int right_tile = (convertedPosX + other->GetScale().x) / tileSize.x;
 
-	int top_tile = (convertedPosY / _tileHeight) * -1;
-	int bottom_tile = ((convertedPosY - object.GetScale().y) / _tileHeight) * -1; // Se resta porque el eje Y crece hacia arriba
+	int top_tile = (convertedPosY / tileSize.y) /** -1*/;
+	int bottom_tile = ((convertedPosY - other->GetScale().y) / tileSize.y) /** -1*/;
 
 	if (left_tile < 0)
 		left_tile = 0;
 
-	if (right_tile >= _width)
-		right_tile = _width - 1;
+	if (right_tile >= tileMapSize.x)
+		right_tile = tileMapSize.x - 1;
 
 	if (top_tile < 0)
 		top_tile = 0;
 
-	if (bottom_tile >= _height)
-		bottom_tile = _height - 1;
+	if (bottom_tile >= tileMapSize.y)
+		bottom_tile = tileMapSize.y - 1;
 
 	for (int i = left_tile; i <= right_tile; i++)
 	{
@@ -234,12 +292,14 @@ void engine::TileMap::checkCollision(engine::Entity2D& object)
 		for (int j = top_tile; j <= bottom_tile; j++)
 		{
 
-			for (int k = 0; k < _tileMapGrid.size(); k++)
+			for (int k = 0; k < tileMapGrid.size(); k++)
 			{
 				//cout << "caminable " << "[" << k << "]" << "[" << j << "]" << "[" << i << "] : "<< _tileMapGrid[k][j][i].isWalkable() << endl; // true == 1  ; false == 0
 				//cout << true << endl;
-				if (!_tileMapGrid[k][j][i].isWalkable())
+				if (!tileMapGrid[k][j][i].HasCollision())
 				{
+
+					std::cout << tileMapGrid[k][j][i].GetId() << " Has collided!" << std::endl;
 
 					//if (_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalRight ||
 					//	_tileMapGrid[k][j][i].checkCollision(object) == CollisionHorizontalLeft)

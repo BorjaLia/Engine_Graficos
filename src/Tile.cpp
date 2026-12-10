@@ -1,24 +1,21 @@
 #include "Tile.h"
 
-engine::Tile::Tile() {
-	_id = 0;
-	_walkable = false;
+engine::Tile::Tile() 
+{
+	id = 0;
+	hasCollision = true;
 }
-engine::Tile::~Tile() {
-}
-bool engine::Tile::isWalkable() {
-	if (!_walkable)
-		return false;
 
-	else
-		return true;
+engine::Tile::~Tile() 
+{
 }
-void engine::Tile::walkability(bool bWalkable) {
-	_walkable = bWalkable;
+
+unsigned int engine::Tile::GetId() 
+{
+	return id;
 }
-unsigned int engine::Tile::getId() {
-	return _id;
-}
-void engine::Tile::setId(unsigned int id) {
-	_id = id;
+
+void engine::Tile::SetId(unsigned int id) 
+{
+	this->id = id;
 }
