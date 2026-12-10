@@ -47,7 +47,7 @@ namespace engine
 		Material* GetMaterial() const { return material; }
 
 		utils::Color GetTint() { return tint; }
-		void SetTint(utils::Color tint);
+		virtual void SetTint(utils::Color tint);
 
 		virtual void OnCollision(Entity2D* other);
 

@@ -23,11 +23,10 @@ void GameplayScene::Setup()
 
 		player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
 		player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-		player->SetBounds(engine::Bounds(player->GetScale() * 2.0f));
+		player->SetBounds(engine::Bounds(player->GetScale()));
 
 		engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
 		player->SetTexture(playerTex);
-
 
 		engine::Animation idleAnim = engine::Animation(0.5f);
 
@@ -46,22 +45,25 @@ void GameplayScene::Setup()
 		player->AddAnimation(runAnim);
 	}
 
+	{
+		Enemy* enemy = CreateEntity<Enemy>();
+
+		enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
+		enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		enemy->SetBounds(engine::Bounds(enemy->GetScale()));
+
+		engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
+
+		enemy->SetTexture(enemyTex);
+	}
+
+	
 	//{
-	//	Enemy* enemy = CreateEntity<Enemy>();
-
-	//	enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
-	//	enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	//	enemy->SetBounds(engine::Bounds(enemy->GetScale() * 2.0f));
-
-	//	engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
-
-	//	enemy->SetTexture(enemyTex);
-
 	//	engine::Triangle* shape = CreateEntity<engine::Triangle>();
 
 	//	shape->SetPosition(math::Vector3(-20.0f, 10.0f, 0.0f));
 	//	shape->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-	//	shape->SetBounds(engine::Bounds(shape->GetScale() * 2.0f));
+	//	shape->SetBounds(engine::Bounds(shape->GetScale()));
 
 	//	shape->SetTint(utils::Color(0.0f, 0.0f, 1.0f, 0.5f));
 	//}
@@ -81,7 +83,7 @@ void GameplayScene::Setup()
 
 	//	polygon->SetPosition(math::Vector3(-10.0f, -25.0f, 0.0f));
 	//	polygon->SetScale(math::Vector3(15.0f, 15.0f, 1.0f));
-	//	polygon->SetBounds(engine::Bounds(polygon->GetScale() * 2.0f));
+	//	polygon->SetBounds(engine::Bounds(polygon->GetScale()));
 
 	//	polygon->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
 
@@ -96,11 +98,15 @@ void GameplayScene::Setup()
 
 		tilemap->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
 		tilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
-		tilemap->SetBounds(engine::Bounds(tilemap->GetScale() * 2.0f));
 
 		tilemap->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
 
+		tilemap->SetTileDimensions(math::Vector2(5.0f, 5.0f));
 		tilemap->SetDimensions(math::Vector2(10.0f,10.0f));
-		tilemap->SetTileDimensions(math::Vector2(10.0f, 10.0f));
+
+		for (int i = 0; i < 10; i++)
+		{
+			tilemap->GetTile(0, 1, i)->SetCollision(true);
+		}
 	}
 }

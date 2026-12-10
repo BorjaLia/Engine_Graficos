@@ -24,7 +24,7 @@ namespace engine
 		Bounds(math::Vector3 size)
 		{
 			this->min = -(size / 2.0f);
-			this->max = max;
+			this->max = (size / 2.0f);
 		}
 
 		Bounds(float minX, float minY, float minZ, float maxX, float maxY, float maxZ)

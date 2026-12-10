@@ -10,13 +10,25 @@ namespace engine
 		Tile();
 		~Tile();
 
+		void Update() override;
+		void SetTint(utils::Color tint) override;
+		void OnCollision(Entity2D* other) override;
+
+
 		bool HasCollision() { return hasCollision; };
 		void SetCollision(bool collision) { hasCollision = collision; };
 
 		unsigned int GetId();
 		void SetId(unsigned int id);
-
 	private:
+
+		utils::Color baseTint;
+		bool isColliding;
+
+		unsigned int id;
+		bool hasCollision;
+
+	protected:
 
 		friend class TileMap;
 
@@ -32,8 +44,16 @@ namespace engine
 			return ptr;
 		}
 
-		unsigned int id;
-		bool hasCollision;
+		static void operator delete(void* ptr) noexcept
+		{
+			::operator delete(ptr);
+		}
+
+		static void operator delete[](void* ptr) noexcept
+		{
+			::operator delete[](ptr);
+		}
+
 	};
 
 }

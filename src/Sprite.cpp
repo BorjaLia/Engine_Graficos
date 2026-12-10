@@ -1,6 +1,7 @@
 #include "Sprite.h"
 
 #include "ResourceManager.h"
+#include "TileMap.h"
 
 engine::Sprite::Sprite():
 	currentFrame(0),
