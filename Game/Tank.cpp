@@ -59,11 +59,14 @@ void Tank::Start()
 	}
 
 	SetAnimation(animations[0]);
+	animation.SetSpeed(0.0f);
 }
 
 void Tank::Update()
 {
 	engine::Sprite::Update();
+
+	lastDir = dir;
 
 	CaptureInputs();
 
@@ -90,6 +93,18 @@ void Tank::AddAnimation(const engine::Animation& animation)
 
 void Tank::UpdateCurrentAnimation()
 {
+	if (!isMoving && wasMoving)
+	{
+		animation.SetSpeed(0.0f);
+	}
+
+	if (isMoving && !wasMoving)
+	{
+		animation.SetSpeed(1.0f);
+	}
+
+	if (!(dir != lastDir))return;
+
 	if (dir.y > 0) // up
 	{
 		SetAnimation(animations[0]);
@@ -106,15 +121,12 @@ void Tank::UpdateCurrentAnimation()
 	{
 		SetAnimation(animations[3]);
 	}
-
-	if (!isMoving && wasMoving) animation.SetSpeed(1.0f);
-	if (isMoving && !wasMoving) animation.SetSpeed(0.0f);
 }
 
 void Tank::CaptureInputs()
 {
 	if (dir.x != 0 && dir.y != 0) dir.y = 0;
-	
+
 	wasMoving = isMoving;
 	isMoving = (dir != math::Vector3::zero());
 }

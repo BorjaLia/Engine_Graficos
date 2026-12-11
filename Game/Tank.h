@@ -25,6 +25,9 @@ public:
 
 	void AddAnimation(const engine::Animation& animation);
 
+	void SetTankColor(TankColor color) { this->tankColor = color; }
+	TankColor GetTankColor() { return tankColor; }
+
 	const math::Vector2 GetDir() const { return dir; };
 
 protected:
@@ -47,6 +50,7 @@ protected:
 	bool shotQueued = false;
 
 	math::Vector3 dir;
+	math::Vector3 lastDir;
 
 	std::vector<engine::Animation> animations;
 };

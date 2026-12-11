@@ -48,7 +48,7 @@ void engine::Animation::SetLength(float length)
 
 void engine::Animation::SetSpeed(float speed)
 {
-	if (speed <= 0.0f)
+	if (speed < 0.0f)
 	{
 		std::cout << "Animation speed must be positive!" << std::endl;
 		return;

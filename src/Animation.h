@@ -22,6 +22,7 @@ namespace engine
 		void SetName(std::string newName);
 		void SetLength(float length);
 		void SetSpeed(float speed);
+		float GetSpeed() { return speed; };
 		void SetReferenceHeight(float height);
 
 		void Update();

@@ -1,23 +1,12 @@
 #pragma once
 
-#include "Sprite.h"
+#include "Tank.h"
 
-class Enemy : public engine::Sprite
+class Enemy : public Tank
 {
 public:
 	Enemy();
 	~Enemy();
 
-	void Start() override;
-	void Update() override;
-
-	void OnCollision(engine::Entity2D* other) override;
-
-private:
-
-	void ResolveWallCollision(engine::Entity2D* wall);
-
-	math::Vector3 dir;
-
-	float pushForce = 10.0f;
+	void Initialize() override;
 };
