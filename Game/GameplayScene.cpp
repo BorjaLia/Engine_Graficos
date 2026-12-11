@@ -4,7 +4,6 @@
 
 #include "Player.h"
 #include "Enemy.h"
-#include "GameManager.h"
 
 #include "Triangle.h"
 #include "Square.h"
@@ -16,7 +15,6 @@
 
 void GameplayScene::Setup()
 {
-	GameManager* manager = CreateEntity<GameManager>();
 
 	{
 		engine::TileMap* tilemap = CreateEntity<engine::TileMap>();
@@ -25,9 +23,9 @@ void GameplayScene::Setup()
 		tilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
 		tilemap->SetTileDimensions(math::Vector2(6.0f, 6.0f));
 
-		tilemap->ImportTileMap("res/assets/tilemaps/roadMap.tmx");
+		tilemap->ImportTileMap("res/assets/tilemaps/BattleCityMap.tmx");
 
-		engine::ResourceManager::Get()->GetTexture("res/assets/DarkRoad.png")
+		engine::ResourceManager::Get()->GetTexture("res/assets/BattleCityMapSprites.png")
 			.SetFilter(engine::Texture::FilterType::Nearest);
 	}
 

@@ -14,9 +14,13 @@ public:
 	void Update() override;
 	void Draw() override;
 
+	static void SetPlayerCount(int playerCount) { playerAmount = playerCount; };
+	static int GetPlayerCount() { return playerAmount; };
+
 private:
 
-	Player* player = nullptr;
+	Player* playerOne = nullptr;
+	Player* playerTwo = nullptr;
 
-	math::Vector2 lastDir;
+	static int playerAmount;
 };

@@ -3,6 +3,8 @@
 #include "SceneManager.h"
 #include "MathUtils.h"
 
+int GameManager::playerAmount = 1;
+
 GameManager::GameManager()
 {
 }
@@ -14,23 +16,36 @@ GameManager::~GameManager()
 void GameManager::Initialize()
 {
 	std::cout << "\nGame manager initialized" << std::endl;
+	this->SetDeleteOnSceneChange(false);
 }
 
 void GameManager::Start()
 {
+	std::cout << "\nGame manager start" << std::endl;
 	const engine::Scene& currentScene = engine::SceneManager::Get()->GetCurrentScene();
 
 	for (Entity* e : currentScene.GetEntityVector())
 	{
 		if (Player* p = dynamic_cast<Player*>(e))
 		{
-			player = p;
-			std::cout << "\nFound player!" << std::endl;
-			break;
+			if (playerOne == nullptr)
+			{
+				playerOne = p;
+				std::cout << "\nFound player one!" << std::endl;
+			}
+			else if (playerTwo == nullptr)
+			{
+				playerTwo = p;
+				std::cout << "\nFound player two!" << std::endl;
+			}
+			else
+			{
+				std::cout << "\nFound extra player!" << std::endl;
+			}
 		}
 	}
 
-	if (player == nullptr) std::cout << "\nCouldnt find player!" << std::endl;
+	if (playerOne == nullptr) std::cout << "\nCouldnt find player!" << std::endl;
 }
 
 static int GetNormalDir(float value)
@@ -47,48 +62,7 @@ static math::Vector2 GetNormalDir(math::Vector2 dir)
 
 void GameManager::Update()
 {
-	if (player == nullptr) return;
-
-	math::Vector2 dir = player->GetDir();
-
-	math::Vector2 currentDir = GetNormalDir(dir);
-	math::Vector2 previousDir = GetNormalDir(lastDir);
-
-	bool wasMoving = (previousDir.x != 0 || previousDir.y != 0);
-	bool isMoving = (currentDir.x != 0 || currentDir.y != 0);
-
-	if (wasMoving && !isMoving)
-	{
-		std::cout << "\nGame manager detected stop!" << std::endl;
-	}
-	else
-	{
-		if (currentDir.x != previousDir.x)
-		{
-			if (currentDir.x > 0)
-			{
-				std::cout << "\nGame manager detected starting to move right!" << std::endl;
-			}
-			else if (currentDir.x < 0)
-			{
-				std::cout << "\nGame manager detected starting to move left!" << std::endl;
-			}
-		}
-
-		if (currentDir.y != previousDir.y)
-		{
-			if (currentDir.y > 0)
-			{
-				std::cout << "\nGame manager detected starting to move up!" << std::endl;
-			}
-			else if (currentDir.y < 0)
-			{
-				std::cout << "\nGame manager detected starting to move down!" << std::endl;
-			}
-		}
-	}
-
-	lastDir = dir;
+	if (playerOne == nullptr) return;
 }
 
 void GameManager::Draw()

@@ -37,6 +37,7 @@ namespace engine
 
 		Renderer* renderer = Renderer::Get();
 
+		bool deleteOnSceneChange = true;
 
 	public:
 
@@ -52,6 +53,9 @@ namespace engine
 		inline virtual void SetPosition(math::Vector3 position) { this->position = position; }
 		inline virtual void SetRotation(math::Vector3 rotation) { this->rotation = rotation; }
 		inline virtual void SetScale(math::Vector3 scale) { this->scale = scale; }
+
+		inline bool GetDeleteOnSceneChange() { return deleteOnSceneChange; }
+		inline void SetDeleteOnSceneChange(bool deleteOnSceneChange) { this->deleteOnSceneChange = deleteOnSceneChange; }
 
 		inline const std::string& GetTag() const { return tag; }
 		inline void SetTag(const std::string& tag) { this->tag = tag; }
