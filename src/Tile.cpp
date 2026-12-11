@@ -1,12 +1,17 @@
 #include "Tile.h"
 
 engine::Tile::Tile()
-	: baseTint(utils::Color::White()),
-	isColliding(false),
-	id(0)
 {
+	baseTint = utils::Color::White();
+	isColliding = false;
+	id = 0;
+
 	SetCollisionType(CollisionType::None);
 	SetTag("Tile");
+}
+
+engine::Tile::~Tile()
+{
 }
 
 void engine::Tile::Update()

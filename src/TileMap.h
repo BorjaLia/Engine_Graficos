@@ -1,16 +1,26 @@
 #pragma once
+
 #include "Entity2D.h"
 #include "Texture.h"
 #include "Tile.h"
 
+#include <unordered_map>
+
+namespace tinyxml2
+{
+	class XMLElement;
+}
+
 namespace engine
 {
+	class TileDefinition;
+
 	class ENGINE_API TileMap : public Entity2D
 	{
 	public:
 
 		TileMap();
-		~TileMap() override;
+		~TileMap();
 
 		Tile* GetTile(unsigned int id);
 		Tile* GetTile(unsigned int layer, unsigned int row, unsigned int col);
@@ -35,16 +45,18 @@ namespace engine
 		void Update() override;
 		void Draw() override;
 
-		//bool importTileMap(std::string filePath, Renderer& rkRenderer);
+		bool ImportTileMap(const std::string& filePath);
+
 		bool IsCompoundCollider() const override { return true; }
 		void CheckSubCollisions(Entity2D* other) override;
 
 	private:
 
-		void InitializeTiles();
-		void StartTiles();
-		void UpdateTiles();
-		void DrawTiles();
+		Tile* CreateTile(unsigned int id);
+		std::vector<unsigned int> ParseCsvLayer(tinyxml2::XMLElement* layerNode);
+		void BuildLayer(std::vector<unsigned int>& gids, int rows, int cols,
+			std::unordered_map<unsigned int, TileDefinition>& definitions);
+
 		void UpdateTilesLayout();
 		void ClearTiles();
 

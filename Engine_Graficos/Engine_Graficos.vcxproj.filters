@@ -202,6 +202,9 @@
     <ClCompile Include="..\src\vendor\tinyxml2\tinyxml2.cpp">
       <Filter>External\tinyxml2</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\TileDefinition.cpp">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\BaseGame.h">
@@ -320,6 +323,9 @@
     </ClInclude>
     <ClInclude Include="..\src\vendor\tinyxml2\tinyxml2.h">
       <Filter>External\tinyxml2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\TileDefinition.h">
+      <Filter>Entity\Entity2D\TileMap</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
