@@ -3,6 +3,7 @@
 #include "ResourceManager.h"
 
 #include "Player.h"
+#include "Tank.h"
 #include "Enemy.h"
 
 #include "Triangle.h"
@@ -30,32 +31,42 @@ void GameplayScene::Setup()
 	}
 
 	{
-		Player* player = CreateEntity<Player>();
-		player->SetTag("Player");
+		Tank* tank = CreateEntity<Tank>();
 
-		player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
-		player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
-		player->SetBounds(engine::Bounds(player->GetScale()));
+		tank->SetTag("Player");
 
-		engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
-		player->SetTexture(playerTex);
-
-		engine::Animation idleAnim = engine::Animation(0.5f);
-
-		idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
-
-		player->AddAnimation(idleAnim);
-
-		engine::Animation runAnim = engine::Animation(1.5f);
-
-		runAnim.AddFrames(
-			math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(1200.0f, 1233.0f)),
-			math::Vector2(1200.0f, 1233.0f),
-			math::Vector2(6.0f, 5.0f)
-		);
-
-		player->AddAnimation(runAnim);
+		tank->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
+		tank->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		tank->SetBounds(engine::Bounds(tank->GetScale()));
 	}
+
+	//{
+	//	Player* player = CreateEntity<Player>();
+	//	player->SetTag("Player");
+
+	//	player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
+	//	player->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+	//	player->SetBounds(engine::Bounds(player->GetScale()));
+
+	//	engine::Texture& playerTex = engine::ResourceManager::Get()->GetTexture("res/assets/spritesheet.png");
+	//	player->SetTexture(playerTex);
+
+	//	engine::Animation idleAnim = engine::Animation(0.5f);
+
+	//	idleAnim.AddFrames(math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(2 * 200.0f, 246.0f)), math::Vector2(1200.0f, 1233.0f), 2);
+
+	//	player->AddAnimation(idleAnim);
+
+	//	engine::Animation runAnim = engine::Animation(1.5f);
+
+	//	runAnim.AddFrames(
+	//		math::Rect(math::Vector2(0.0f, 0.0f), math::Vector2(1200.0f, 1233.0f)),
+	//		math::Vector2(1200.0f, 1233.0f),
+	//		math::Vector2(6.0f, 5.0f)
+	//	);
+
+	//	player->AddAnimation(runAnim);
+	//}
 
 	{
 		Enemy* enemy = CreateEntity<Enemy>();
@@ -70,7 +81,7 @@ void GameplayScene::Setup()
 		enemy->SetTexture(enemyTex);
 	}
 
-	
+
 	//{
 	//	engine::Triangle* shape = CreateEntity<engine::Triangle>();
 
