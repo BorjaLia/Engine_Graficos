@@ -3,7 +3,7 @@
 #include "stb/stb_image.h"
 
 engine::Texture::Texture(const std::string& path)
-	: rendererId(0), filePath(path), localBuffer(nullptr), size(math::Vector2(0.0f, 0.0f)), BPP(0), isValid(false)
+	: rendererId(0), filePath(path), localBuffer(nullptr), size(math::Vector2(0.0f, 0.0f)), BPP(0), isValid(false), filterType(FilterType::Linear)
 {
 	stbi_set_flip_vertically_on_load(1);
 	int tempX = 0, tempY = 0;
@@ -36,7 +36,7 @@ engine::Texture::Texture(const std::string& path)
 	isValid = true;
 }
 
-engine::Texture::Texture() : filePath("NoTexture"), localBuffer(nullptr), size(math::Vector2(2.0f, 2.0f)), BPP(4)
+engine::Texture::Texture() : filePath("NoTexture"), localBuffer(nullptr), size(math::Vector2(2.0f, 2.0f)), BPP(4), filterType(FilterType::Nearest)
 {
 	const unsigned char pixels[] =
 	{
@@ -72,5 +72,19 @@ void engine::Texture::Bind(unsigned int slot) const
 
 void engine::Texture::Unbind()
 {
+	glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void engine::Texture::SetFilter(FilterType type)
+{
+	filterType = type;
+
+	if (rendererId == 0) return;
+
+	GLint glFilter = (type == FilterType::Nearest) ? GL_NEAREST : GL_LINEAR;
+
+	glBindTexture(GL_TEXTURE_2D, rendererId);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, glFilter);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, glFilter);
 	glBindTexture(GL_TEXTURE_2D, 0);
 }

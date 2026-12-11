@@ -17,16 +17,8 @@ void engine::Tile::Update()
 {
 	Sprite::Update();
 
-	if (isColliding)
-	{
-		Entity2D::SetTint(utils::Color(1.0f, 0.0f, 0.0f, 0.5f));
-	}
-	else
-	{
-		Entity2D::SetTint(baseTint);
-	}
-
 	isColliding = false;
+	Entity2D::SetTint(baseTint);
 }
 
 void engine::Tile::SetTint(utils::Color tint)
