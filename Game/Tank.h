@@ -37,6 +37,8 @@ private:
 
 	void UpdateCurrentAnimation();
 
+	void ResolveWallCollision(engine::Entity2D* wall);
+
 	bool isMoving = false;
 	bool wasMoving = false;
 

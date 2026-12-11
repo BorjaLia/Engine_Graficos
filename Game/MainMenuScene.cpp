@@ -13,7 +13,7 @@ void MainMenuScene::Setup()
 
 	Button* onePlayerButton = CreateEntity<Button>();
 
-	onePlayerButton->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
+	onePlayerButton->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
 	onePlayerButton->SetScale(math::Vector3(20.0f, 10.0f, 1.0f));
 
 	onePlayerButton->SetupTextures(
@@ -30,7 +30,7 @@ void MainMenuScene::Setup()
 
 	Button* twoPlayerButton = CreateEntity<Button>();
 
-	twoPlayerButton->SetPosition(math::Vector3(-10.0f, -15.0f, 0.0f));
+	twoPlayerButton->SetPosition(math::Vector3(0.0f, -15.0f, 0.0f));
 	twoPlayerButton->SetScale(math::Vector3(20.0f, 10.0f, 1.0f));
 
 	twoPlayerButton->SetupTextures(

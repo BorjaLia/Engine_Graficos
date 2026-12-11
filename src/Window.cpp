@@ -14,7 +14,7 @@ int engine::Window::Initialize()
 {
     if (!glfwInit()) return 1;
 
-    size = math::Vector2(1280, 720);
+    size = math::Vector2(720, 720);
 
     glfwWindow = glfwCreateWindow(size.x,size.y, "Game Engine", NULL, NULL);
 

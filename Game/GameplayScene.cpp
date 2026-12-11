@@ -36,7 +36,7 @@ void GameplayScene::Setup()
 		tank->SetTag("Player");
 
 		tank->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
-		tank->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		tank->SetScale(math::Vector3(5.0f, 5.0f, 1.0f));
 		tank->SetBounds(engine::Bounds(tank->GetScale()));
 	}
 
