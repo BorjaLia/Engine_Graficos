@@ -78,7 +78,6 @@ void GameplayScene::Setup()
 	}
 
 	{
-
 		std::vector<math::Vector2> positions = {
 		math::Vector3(12.0f, 21.0f, 0.0f),
 		math::Vector3(-12.0f, -21.0f, 0.0f),
@@ -124,9 +123,4 @@ void GameplayScene::Setup()
 		engine::ResourceManager::Get()->GetTexture("res/assets/BattleCityMapSprites.png")
 			.SetFilter(engine::Texture::FilterType::Nearest);
 	}
-}
-
-static Enemy CreateEnemy(math::Vector2 pos)
-{
-
 }
