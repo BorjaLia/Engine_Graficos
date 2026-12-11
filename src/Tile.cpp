@@ -1,5 +1,7 @@
 #include "Tile.h"
 
+#include "SceneManager.h"
+
 engine::Tile::Tile()
 {
 	baseTint = utils::Color::White();
@@ -51,5 +53,11 @@ void engine::Tile::OnTrigger(Entity2D* other)
 		std::cout << "Breakable wall detected bullet" << std::endl;
 		SetTint(utils::Color::Green());
 		SetPosition(math::Vector2(10000000.0f, 10000000.0f));
+	}
+
+	if (CompareTag("Objective") && other->CompareTag("EnemyBullet"))
+	{
+		std::cout << "You have lost!" << std::endl;
+		engine::SceneManager::Get()->LoadScene(0);
 	}
 }

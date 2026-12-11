@@ -3,6 +3,8 @@
 #include "Entity.h"
 #include "Entity2D.h"
 
+#include<random>
+
 engine::BaseGame::BaseGame()
 {
 
@@ -15,6 +17,8 @@ engine::BaseGame::~BaseGame()
 
 void engine::BaseGame::Run()
 {
+	srand(time(nullptr));
+
 	SetupScenes();
 
 	Initialize();

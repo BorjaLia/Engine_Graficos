@@ -74,11 +74,12 @@ void Bullet::AddAnimation(const engine::Animation& animation)
 
 void Bullet::OnTrigger(engine::Entity2D* other)
 {
-	if (other->CompareTag("BreakableWall") || other->CompareTag("Enemy") || other->CompareTag("Wall"))
+	if (other->CompareTag("BreakableWall") || 
+		(other->CompareTag("Enemy") && CompareTag("PlayerBullet")) ||
+		(other->CompareTag("Player") && CompareTag("EnemyBullet")) ||
+		other->CompareTag("Wall"))
 	{
 		Disable();
-
-		std::cout << "Bullet detected: " << other->GetTag() << std::endl;
 	}
 }
 

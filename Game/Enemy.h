@@ -11,4 +11,10 @@ public:
 	void Initialize() override;
 
 	void OnTrigger(engine::Entity2D* other);
+
+private:
+	void CaptureInputs() override;
+
+	float currentMoveTime = 0.0f;
+	float maxMoveTime = 1.0f;
 };

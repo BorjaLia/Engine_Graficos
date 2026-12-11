@@ -74,8 +74,6 @@ void Tank::Update()
 	Shoot();
 
 	UpdateCurrentAnimation();
-
-	//UpdateBullets();
 }
 
 void Tank::OnCollision(engine::Entity2D* other)

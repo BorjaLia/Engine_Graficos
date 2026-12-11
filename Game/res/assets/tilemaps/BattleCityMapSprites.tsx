@@ -123,6 +123,7 @@
  <tile id="21">
   <properties>
    <property name="collisionType" value="Trigger"/>
+   <property name="tag" value="Objective"/>
   </properties>
  </tile>
  <tile id="25">

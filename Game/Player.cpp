@@ -33,6 +33,12 @@ void Player::OnTrigger(engine::Entity2D* other)
 	if (other->CompareTag("EnemyBullet"))
 	{
 		std::cout << "Player has been hit!" << std::endl;
+		health--;
+		if (health == 0)
+		{
+			std::cout << "Player has died!" << std::endl;
+			engine::SceneManager::Get()->LoadScene(0);
+		}
 	}
 }
 
@@ -41,7 +47,7 @@ void Player::CaptureInputs()
 	if ((engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::Space : engine::KeyCode::RightShift) ||
 		engine::Input::Get()->IsMouseButtonPressed((controlScheme == 1) ? engine::MouseCode::ButtonLeft : engine::MouseCode::ButtonRight)))
 	{
-		if(currentShootingCooldown < 0.1f) shotQueued = true;
+		if (currentShootingCooldown < 0.1f) shotQueued = true;
 	}
 
 	dir = math::Vector3::zero();

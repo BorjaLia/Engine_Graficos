@@ -6,12 +6,6 @@
 #include "Tank.h"
 #include "Enemy.h"
 
-#include "Triangle.h"
-#include "Square.h"
-
-#include "RegularPolygon.h"
-#include "Polygon.h"
-
 #include "Entity.h"
 #include "SceneManager.h"
 #include "TileMap.h"
@@ -84,16 +78,38 @@ void GameplayScene::Setup()
 	}
 
 	{
-		Enemy* enemy = CreateEntity<Enemy>();
-		enemy->SetTag("Enemy");
 
-		enemy->SetPosition(math::Vector3(12.0f, 21.0f, 0.0f));
-		enemy->SetScale(math::Vector3(5.0f, 5.0f, 1.0f));
-		enemy->SetBounds(engine::Bounds(enemy->GetScale()));
+		std::vector<math::Vector2> positions = {
+		math::Vector3(12.0f, 21.0f, 0.0f),
+		math::Vector3(-12.0f, -21.0f, 0.0f),
+		math::Vector3(12.0f, -12.0f, 0.0f),
+		math::Vector3(23.0f, 12.0f, 0.0f),
+		};
 
-		engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
+		for (int i = 0; i < positions.size(); i++)
+		{
+			Enemy* enemy = CreateEntity<Enemy>();
+			enemy->SetTag("Enemy");
 
-		enemy->SetTexture(enemyTex);
+			enemy->SetPosition(positions[i]);
+			enemy->SetScale(math::Vector3(5.0f, 5.0f, 1.0f));
+			enemy->SetBounds(engine::Bounds(enemy->GetScale()));
+
+			engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
+
+			enemy->SetTexture(enemyTex);
+
+			std::vector<Bullet*> enemyBullets;
+
+			for (int i = 0; i < 5; i++)
+			{
+				Bullet* bullet = CreateEntity<Bullet>();
+				bullet->SetTag("EnemyBullet");
+				enemyBullets.push_back(bullet);
+			}
+
+			enemy->LoadBullets(enemyBullets);
+		}
 	}
 
 	{
@@ -108,4 +124,9 @@ void GameplayScene::Setup()
 		engine::ResourceManager::Get()->GetTexture("res/assets/BattleCityMapSprites.png")
 			.SetFilter(engine::Texture::FilterType::Nearest);
 	}
+}
+
+static Enemy CreateEnemy(math::Vector2 pos)
+{
+
 }

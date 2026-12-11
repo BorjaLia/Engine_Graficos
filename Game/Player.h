@@ -19,4 +19,5 @@ protected:
 	void CaptureInputs() override;
 
 	int controlScheme = 1;
+	int health = 3;
 };
