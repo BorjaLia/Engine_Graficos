@@ -15,6 +15,8 @@ public:
 
 private:
 
+	void ResolveWallCollision(engine::Entity2D* wall);
+
 	math::Vector3 dir;
 
 	float pushForce = 10.0f;

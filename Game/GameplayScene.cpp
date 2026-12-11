@@ -19,6 +19,19 @@ void GameplayScene::Setup()
 	GameManager* manager = CreateEntity<GameManager>();
 
 	{
+		engine::TileMap* tilemap = CreateEntity<engine::TileMap>();
+
+		tilemap->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
+		tilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
+		tilemap->SetTileDimensions(math::Vector2(6.0f, 6.0f));
+
+		tilemap->ImportTileMap("res/assets/tilemaps/roadMap.tmx");
+
+		engine::ResourceManager::Get()->GetTexture("res/assets/DarkRoad.png")
+			.SetFilter(engine::Texture::FilterType::Nearest);
+	}
+
+	{
 		Player* player = CreateEntity<Player>();
 		player->SetTag("Player");
 
@@ -50,8 +63,8 @@ void GameplayScene::Setup()
 		Enemy* enemy = CreateEntity<Enemy>();
 		enemy->SetTag("Enemy");
 
-		enemy->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
-		enemy->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
+		enemy->SetPosition(math::Vector3(12.0f, 21.0f, 0.0f));
+		enemy->SetScale(math::Vector3(7.0f, 7.0f, 1.0f));
 		enemy->SetBounds(engine::Bounds(enemy->GetScale()));
 
 		engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
@@ -94,23 +107,4 @@ void GameplayScene::Setup()
 	//	polygon->AddPoint(math::Vector2(1.5f, -1.0f));
 	//	polygon->AddPoint(math::Vector2(-2.5f, -3.0f));
 	//}
-
-	{
-		engine::TileMap* tilemap = CreateEntity<engine::TileMap>();
-
-		tilemap->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
-		tilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
-
-		tilemap->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/tilemapPack.png"));
-
-		tilemap->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
-
-		tilemap->SetTileDimensions(math::Vector2(5.0f, 5.0f));
-		tilemap->SetDimensions(math::Vector2(10.0f,10.0f));
-
-		for (int i = 0; i < 10; i++)
-		{
-			tilemap->GetTile(0, 1, i)->SetCollision(true);
-		}
-	}
 }
