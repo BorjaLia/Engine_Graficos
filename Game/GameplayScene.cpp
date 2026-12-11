@@ -99,6 +99,8 @@ void GameplayScene::Setup()
 		tilemap->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
 		tilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
 
+		tilemap->SetTexture(engine::ResourceManager::Get()->GetTexture("res/assets/tilemapPack.png"));
+
 		tilemap->SetTint(utils::Color(0.0f, 0.75f, 0.75f, 0.5f));
 
 		tilemap->SetTileDimensions(math::Vector2(5.0f, 5.0f));
