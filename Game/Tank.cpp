@@ -1,8 +1,7 @@
 #include "Tank.h"
 
-#include "Input.h"
-#include "SceneManager.h"
 #include "ResourceManager.h"
+#include "Player.h"
 
 Tank::Tank()
 {
@@ -64,11 +63,6 @@ void Tank::Start()
 
 void Tank::Update()
 {
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Escape))
-	{
-		engine::SceneManager::Get()->LoadScene(0);
-	}
-
 	engine::Sprite::Update();
 
 	CaptureInputs();
@@ -119,20 +113,6 @@ void Tank::UpdateCurrentAnimation()
 
 void Tank::CaptureInputs()
 {
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space) ||
-		engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::ButtonLeft))
-	{
-		shotQueued = true;
-	}
-	
-	dir = math::Vector3::zero();
-
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::W)) dir.y += 1.0f;
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::S)) dir.y -= 1.0f;
-
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) dir.x -= 1.0f;
-
 	if (dir.x != 0 && dir.y != 0) dir.y = 0;
 	
 	wasMoving = isMoving;

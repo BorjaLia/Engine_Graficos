@@ -27,7 +27,7 @@ public:
 
 	const math::Vector2 GetDir() const { return dir; };
 
-private:
+protected:
 
 	TankColor tankColor = TankColor::Yellow;
 
