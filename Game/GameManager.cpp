@@ -16,7 +16,6 @@ GameManager::~GameManager()
 void GameManager::Initialize()
 {
 	std::cout << "\nGame manager initialized" << std::endl;
-	this->SetDeleteOnSceneChange(false);
 }
 
 void GameManager::Start()

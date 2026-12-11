@@ -46,7 +46,7 @@ protected:
 	
 	void UpdateCurrentAnimation();
 
-	void ResolveWallCollision(engine::Entity2D* wall);
+	void ResolveHardCollision(engine::Entity2D* other);
 
 	Bullet* GetNextBullet();
 

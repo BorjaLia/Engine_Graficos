@@ -33,26 +33,12 @@ void engine::Scene::Shutdown()
 {
 	std::cout << "Shutdown scene " << name << std::endl;
 
-	std::vector<Entity*> permanentEntities = std::vector<Entity*>();
-
 	for (Entity* e : entities)
 	{
-		if (e->GetDeleteOnSceneChange())
-		{
-			delete e;
-		}
-		else
-		{
-			permanentEntities.push_back(e);
-		}
+		delete e;
 	}
 
 	entities.clear();
-
-	for (Entity* e : permanentEntities)
-	{
-		entities.push_back(e);
-	}
 
 	if (clearResourcesOnUnload)
 	{

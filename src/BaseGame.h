@@ -48,6 +48,5 @@ namespace engine
 		Scene* currentScene = nullptr;
 
 		std::vector<Entity*> entities;
-
 	};
 }

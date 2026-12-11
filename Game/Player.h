@@ -6,7 +6,7 @@ class Player : public Tank
 {
 public:
 
-	Player();
+	Player(int controlScheme = 1);
 	~Player();
 
 	void Initialize() override;
@@ -17,4 +17,6 @@ public:
 protected:
 
 	void CaptureInputs() override;
+
+	int controlScheme = 1;
 };

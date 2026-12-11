@@ -262,7 +262,7 @@ void engine::TileMap::UpdateTilesLayout()
 				tile->SetPosition(math::Vector3(
 					startX + j * effectiveTileSize.x,
 					startY - i * effectiveTileSize.y,
-					position.z));
+					static_cast<float>(layer) * 0.1f));
 				tile->SetScale(tileDimensions);
 				tile->SetBounds(Bounds(tileDimensions));
 			}

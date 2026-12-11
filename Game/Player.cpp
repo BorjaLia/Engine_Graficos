@@ -3,8 +3,9 @@
 #include "Input.h"
 #include "SceneManager.h"
 
-Player::Player()
+Player::Player(int controlScheme)
 {
+	this->controlScheme = controlScheme;
 }
 
 Player::~Player()
@@ -37,19 +38,19 @@ void Player::OnTrigger(engine::Entity2D* other)
 
 void Player::CaptureInputs()
 {
-	if ((engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space) ||
-		engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::ButtonLeft)))
+	if ((engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::Space : engine::KeyCode::RightShift) ||
+		engine::Input::Get()->IsMouseButtonPressed((controlScheme == 1) ? engine::MouseCode::ButtonLeft : engine::MouseCode::ButtonRight)))
 	{
 		if(currentShootingCooldown < 0.1f) shotQueued = true;
 	}
 
 	dir = math::Vector3::zero();
 
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::W)) dir.y += 1.0f;
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::S)) dir.y -= 1.0f;
+	if (engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::W : engine::KeyCode::Up)) dir.y += 1.0f;
+	if (engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::S : engine::KeyCode::Down)) dir.y -= 1.0f;
 
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::D)) dir.x += 1.0f;
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::A)) dir.x -= 1.0f;
+	if (engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::A : engine::KeyCode::Left)) dir.x -= 1.0f;
+	if (engine::Input::Get()->IsKeyPressed((controlScheme == 1) ? engine::KeyCode::D : engine::KeyCode::Right)) dir.x += 1.0f;
 
 	Tank::CaptureInputs();
 }

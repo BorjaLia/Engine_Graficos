@@ -120,11 +120,6 @@
    <property name="collisionType" value="Solid"/>
   </properties>
  </tile>
- <tile id="20">
-  <properties>
-   <property name="collisionType" value="Solid"/>
-  </properties>
- </tile>
  <tile id="21">
   <properties>
    <property name="collisionType" value="Trigger"/>

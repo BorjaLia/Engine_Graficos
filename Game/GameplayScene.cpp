@@ -12,10 +12,15 @@
 #include "RegularPolygon.h"
 #include "Polygon.h"
 
+#include "Entity.h"
+#include "SceneManager.h"
 #include "TileMap.h"
+
+#include "GameManager.h"
 
 void GameplayScene::Setup()
 {
+	GameManager* gameManager = CreateEntity<GameManager>();
 
 	{
 		engine::TileMap* tilemap = CreateEntity<engine::TileMap>();
@@ -52,6 +57,33 @@ void GameplayScene::Setup()
 	}
 
 	{
+		if (gameManager != nullptr)
+		{
+			if (gameManager->GetPlayerCount() == 2)
+			{
+				Player* player = CreateEntity<Player>(2);
+
+				player->SetTankColor(Tank::TankColor::Green);
+
+				player->SetPosition(math::Vector3(10.0f, 0.0f, 0.0f));
+				player->SetScale(math::Vector3(5.0f, 5.0f, 1.0f));
+				player->SetBounds(engine::Bounds(player->GetScale()));
+
+				std::vector<Bullet*> playerBullets;
+
+				for (int i = 0; i < 5; i++)
+				{
+					Bullet* bullet = CreateEntity<Bullet>();
+					bullet->SetTag("PlayerBullet");
+					playerBullets.push_back(bullet);
+				}
+
+				player->LoadBullets(playerBullets);
+			}
+		}
+	}
+
+	{
 		Enemy* enemy = CreateEntity<Enemy>();
 		enemy->SetTag("Enemy");
 
@@ -62,5 +94,18 @@ void GameplayScene::Setup()
 		engine::Texture& enemyTex = engine::ResourceManager::Get()->GetTexture("res/assets/images.png");
 
 		enemy->SetTexture(enemyTex);
+	}
+
+	{
+		engine::TileMap* leavesTilemap = CreateEntity<engine::TileMap>();
+
+		leavesTilemap->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
+		leavesTilemap->SetScale(math::Vector3(1.0f, 1.0f, 1.0f));
+		leavesTilemap->SetTileDimensions(math::Vector2(6.0f, 6.0f));
+
+		leavesTilemap->ImportTileMap("res/assets/tilemaps/BattleCityLeavesMap.tmx");
+
+		engine::ResourceManager::Get()->GetTexture("res/assets/BattleCityMapSprites.png")
+			.SetFilter(engine::Texture::FilterType::Nearest);
 	}
 }

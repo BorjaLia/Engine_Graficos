@@ -82,9 +82,14 @@ void Tank::OnCollision(engine::Entity2D* other)
 {
 	if (!other) return;
 
-	if (other->CompareTag("Wall") || other->CompareTag("BreakableWall") || other->CompareTag("Tile"))
+	if (other->CompareTag("Wall") || 
+		other->CompareTag("BreakableWall") || 
+		other->CompareTag("Player") ||
+		other->CompareTag("Enemy") ||
+		other->CompareTag("Tank") ||
+		other->CompareTag("Tile"))
 	{
-		ResolveWallCollision(other);
+		ResolveHardCollision(other);
 		return;
 	}
 }
@@ -176,13 +181,13 @@ void Tank::Shoot()
 	bullet->Shoot(GetPosition(), lookingDir);
 }
 
-void Tank::ResolveWallCollision(engine::Entity2D* wall)
+void Tank::ResolveHardCollision(engine::Entity2D* other)
 {
 	math::Vector3 myPos = this->GetPosition();
 	engine::Bounds myBounds = this->GetBounds();
 
-	math::Vector3 wallPos = wall->GetPosition();
-	engine::Bounds wallBounds = wall->GetBounds();
+	math::Vector3 wallPos = other->GetPosition();
+	engine::Bounds wallBounds = other->GetBounds();
 
 	float myMinX = myPos.x + myBounds.min.x;
 	float myMaxX = myPos.x + myBounds.max.x;
