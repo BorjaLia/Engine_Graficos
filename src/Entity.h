@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <string>
 
 #include "Core.h"
 
@@ -32,6 +33,8 @@ namespace engine
 		math::Vector3 rotation;
 		math::Vector3 scale;
 
+		std::string tag;
+
 		Renderer* renderer = Renderer::Get();
 
 
@@ -49,6 +52,10 @@ namespace engine
 		inline virtual void SetPosition(math::Vector3 position) { this->position = position; }
 		inline virtual void SetRotation(math::Vector3 rotation) { this->rotation = rotation; }
 		inline virtual void SetScale(math::Vector3 scale) { this->scale = scale; }
+
+		inline const std::string& GetTag() const { return tag; }
+		inline void SetTag(const std::string& tag) { this->tag = tag; }
+		inline bool CompareTag(const std::string& otherTag) const { return tag == otherTag; }
 
 		virtual void Start() = 0;
 		virtual void Update() = 0;

@@ -1,4 +1,6 @@
 #include "TileMap.h"
+#include "CollisionManager.h"
+#include <cmath>
 #include <iostream>
 //#include "tinyxml2.h"
 
@@ -10,7 +12,8 @@ engine::TileMap::TileMap()
 	isInitialized(false),
 	isStarted(false)
 {
-
+	SetCollisionType(CollisionType::None);
+	SetTag("TileMap");
 }
 
 engine::TileMap::~TileMap()
@@ -157,9 +160,9 @@ void engine::TileMap::SetDimensions(math::Vector2 size, unsigned int layers)
 
 					if (textureAtlas) tile->SetTexture(*textureAtlas);
 
-					if (isInitialized) Initialize();
+					if (isInitialized) tile->Initialize();
 
-					if (isStarted)tile->Start();
+					if (isStarted) tile->Start();
 
 					rowTiles.push_back(tile);
 				}
@@ -466,9 +469,9 @@ void engine::TileMap::ClearTiles()
 //	return true;
 //}
 
-void engine::TileMap::OnCollision(Entity2D* other)
+void engine::TileMap::CheckSubCollisions(Entity2D* other)
 {
-	if (!other || tileMapGrid.empty()) return;
+	if (!other || other->GetCollisionType() == CollisionType::None || tileMapGrid.empty()) return;
 
 	int cols = static_cast<int>(tileMapSize.x);
 	int rows = static_cast<int>(tileMapSize.y);
@@ -502,7 +505,7 @@ void engine::TileMap::OnCollision(Entity2D* other)
 	if (topRow < 0) topRow = 0;
 	if (bottomRow >= rows) bottomRow = rows - 1;
 
-	for (int layer = 0; layer < tileMapGrid.size(); layer++)
+	for (size_t layer = 0; layer < tileMapGrid.size(); layer++)
 	{
 		for (int row = topRow; row <= bottomRow; row++)
 		{
@@ -514,7 +517,7 @@ void engine::TileMap::OnCollision(Entity2D* other)
 
 				Tile* tile = tileMapGrid[layer][row][col];
 
-				if (!tile || !tile->HasCollision()) continue;
+				if (!tile || tile->GetCollisionType() == CollisionType::None) continue;
 
 				math::Vector3 tilePos = tile->GetPosition();
 				Bounds tileBounds = tile->GetBounds();
@@ -524,8 +527,7 @@ void engine::TileMap::OnCollision(Entity2D* other)
 
 				if (overlapsX && overlapsY)
 				{
-					std::cout << tile->GetId() << " Has collided!" << std::endl;
-					tile->OnCollision(other);
+					CollisionManager::Get()->DispatchCollision(*tile, *other);
 				}
 			}
 		}

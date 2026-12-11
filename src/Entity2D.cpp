@@ -4,6 +4,7 @@
 engine::Entity2D::Entity2D()
 {
 	AABB = Bounds(math::Vector3(-1.0f, -1.0f, -1.0f), math::Vector3(1.0f, 1.0f, 1.0f));
+	collisionType = CollisionType::Solid;
 	material = nullptr;
 	vbo = 0;
 	ibo = 0;
@@ -92,6 +93,10 @@ void engine::Entity2D::SetTint(utils::Color tint)
 }
 
 void engine::Entity2D::OnCollision(Entity2D* other)
+{
+}
+
+void engine::Entity2D::OnTrigger(Entity2D* other)
 {
 }
 

@@ -2,10 +2,11 @@
 
 engine::Tile::Tile()
 	: id(0),
-	hasCollision(false),
 	baseTint(utils::Color::White()),
 	isColliding(false)
 {
+	SetCollisionType(CollisionType::None);
+	SetTag("Tile");
 }
 
 engine::Tile::~Tile()
@@ -37,10 +38,20 @@ void engine::Tile::SetTint(utils::Color tint)
 	}
 }
 
-void engine::Tile::OnCollision(Entity2D* other)
+void engine::Tile::MarkColliding()
 {
 	isColliding = true;
 	Entity2D::SetTint(utils::Color(1.0f, 0.0f, 0.0f, 0.5f));
+}
+
+void engine::Tile::OnCollision(Entity2D* other)
+{
+	MarkColliding();
+}
+
+void engine::Tile::OnTrigger(Entity2D* other)
+{
+	MarkColliding();
 }
 
 unsigned int engine::Tile::GetId()

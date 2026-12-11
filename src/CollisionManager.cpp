@@ -18,24 +18,59 @@ void engine::CollisionManager::Initialize(std::vector<engine::Entity*>* entities
 
 void engine::CollisionManager::Update()
 {
-	if (entities == nullptr) return;
-	if (entities->size() < 2) return;
+	if (entities == nullptr || entities->size() < 2) return;
 
-	for (int i = 0; i < entities->size() - 1; i++)
+	for (size_t i = 0; i < entities->size() - 1; i++)
 	{
 		Entity2D& a = *(*entities)[i];
+		if (!a.CanCollide()) continue;
 
-		for (int j = i + 1; j < entities->size(); j++)
+		for (size_t j = i + 1; j < entities->size(); j++)
 		{
 			Entity2D& b = *(*entities)[j];
+			if (!b.CanCollide()) continue;
 
-			if (IsCollidingEntity(a,b))
-			{
-				a.OnCollision(&b);
-				b.OnCollision(&a);
-			}
+			ResolvePair(a, b);
 		}
 	}
+}
+
+void engine::CollisionManager::ResolvePair(Entity2D& a, Entity2D& b)
+{
+	if (a.IsCompoundCollider() && b.IsCompoundCollider()) return;
+	if (!IsCollidingEntity(a, b)) return;
+
+	if (a.IsCompoundCollider())
+	{
+		a.CheckSubCollisions(&b);
+		return;
+	}
+
+	if (b.IsCompoundCollider())
+	{
+		b.CheckSubCollisions(&a);
+		return;
+	}
+
+	DispatchCollision(a, b);
+}
+
+void engine::CollisionManager::DispatchCollision(Entity2D& a, Entity2D& b)
+{
+	CollisionType typeA = a.GetCollisionType();
+	CollisionType typeB = b.GetCollisionType();
+
+	if (typeA == CollisionType::None || typeB == CollisionType::None) return;
+
+	if (typeA == CollisionType::Trigger || typeB == CollisionType::Trigger)
+	{
+		a.OnTrigger(&b);
+		b.OnTrigger(&a);
+		return;
+	}
+
+	a.OnCollision(&b);
+	b.OnCollision(&a);
 }
 
 void engine::CollisionManager::SetEntities(std::vector<Entity*>* entities)

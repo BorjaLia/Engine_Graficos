@@ -36,7 +36,8 @@ namespace engine
 		void Draw() override;
 
 		//bool importTileMap(std::string filePath, Renderer& rkRenderer);
-		void OnCollision(Entity2D* other) override;
+		bool IsCompoundCollider() const override { return true; }
+		void CheckSubCollisions(Entity2D* other) override;
 
 	private:
 

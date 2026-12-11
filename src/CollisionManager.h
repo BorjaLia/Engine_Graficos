@@ -13,6 +13,8 @@ namespace engine
 		CollisionManager() {}
 		static CollisionManager* instance;
 
+		void ResolvePair(Entity2D& a, Entity2D& b);
+
 	public:
 
 		CollisionManager(CollisionManager& other) = delete;
@@ -24,6 +26,7 @@ namespace engine
 		void Update();
 
 		void SetEntities(std::vector<Entity*>* entities);
+		void DispatchCollision(Entity2D& a, Entity2D& b);
 
 		bool IsCollidingEntity(Entity2D& a, Entity2D& b);
 		bool IsCollidingAABB(Bounds& a, Bounds& b);

@@ -4,6 +4,13 @@
 
 namespace engine
 {
+	enum class CollisionType
+	{
+		None,
+		Solid,
+		Trigger
+	};
+
 	class ENGINE_API Entity2D : public Entity
 	{
 	private:
@@ -24,6 +31,7 @@ namespace engine
 		glm::mat4 trs;
 		Material* material;
 		Bounds AABB;
+		CollisionType collisionType;
 
 		utils::Color tint;
 
@@ -49,7 +57,15 @@ namespace engine
 		utils::Color GetTint() { return tint; }
 		virtual void SetTint(utils::Color tint);
 
+		CollisionType GetCollisionType() const { return collisionType; }
+		void SetCollisionType(CollisionType type) { collisionType = type; }
+
+		virtual bool IsCompoundCollider() const { return false; }
+		virtual void CheckSubCollisions(Entity2D* other) {}
+		bool CanCollide() const { return IsCompoundCollider() || collisionType != CollisionType::None; }
+
 		virtual void OnCollision(Entity2D* other);
+		virtual void OnTrigger(Entity2D* other);
 
 		void UpdateTransform();
 		void UpdateBounds();
