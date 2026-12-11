@@ -9,4 +9,6 @@ public:
 	~Enemy();
 
 	void Initialize() override;
+
+	void OnTrigger(engine::Entity2D* other);
 };

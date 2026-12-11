@@ -27,12 +27,20 @@ void Player::Update()
 	Tank::Update();
 }
 
+void Player::OnTrigger(engine::Entity2D* other)
+{
+	if (other->CompareTag("EnemyBullet"))
+	{
+		std::cout << "Player has been hit!" << std::endl;
+	}
+}
+
 void Player::CaptureInputs()
 {
 	if ((engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space) ||
 		engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::ButtonLeft)))
 	{
-		shotQueued = true;
+		if(currentShootingCooldown < 0.1f) shotQueued = true;
 	}
 
 	dir = math::Vector3::zero();

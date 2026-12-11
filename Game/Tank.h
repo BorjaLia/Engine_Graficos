@@ -21,7 +21,6 @@ public:
 	void Initialize() override;
 	void Start() override;
 	void Update() override;
-	void Draw() override;
 
 	void OnCollision(engine::Entity2D* other) override;
 	void OnTrigger(engine::Entity2D* other) override;
@@ -30,6 +29,8 @@ public:
 
 	void SetTankColor(TankColor color) { this->tankColor = color; }
 	TankColor GetTankColor() { return tankColor; }
+
+	void LoadBullets(std::vector<Bullet*> bullets);
 
 	const math::Vector2 GetDir() const { return dir; };
 
@@ -45,13 +46,9 @@ protected:
 	
 	void UpdateCurrentAnimation();
 
-	void UpdateBullets();
-
-	void DrawBullets();
-
 	void ResolveWallCollision(engine::Entity2D* wall);
 
-	Bullet& GetNextBullet();
+	Bullet* GetNextBullet();
 
 	bool isMoving = false;
 	bool wasMoving = false;
@@ -69,5 +66,5 @@ protected:
 
 	std::vector<engine::Animation> animations;
 
-	std::vector<Bullet> bullets;
+	std::vector<Bullet*> bullets;
 };

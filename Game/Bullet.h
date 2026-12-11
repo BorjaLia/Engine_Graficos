@@ -20,11 +20,13 @@ public:
 
 	void Shoot(math::Vector2 pos, math::Vector2 dir);
 
+	bool IsActive() { return isActive; }
+
+	void Disable();
+
 protected:
 
 	void Move();
-
-	void Disable();
 
 	float moveSpeed = 35.0f;
 
@@ -36,16 +38,4 @@ protected:
 	std::vector<engine::Animation> animations;
 
 	math::Vector3 dir = math::Vector3::zero();
-
-	friend class Tank;
-
-	static void* operator new(std::size_t size)
-	{
-		return ::operator new(size);
-	}
-
-	static void operator delete(void* ptr) noexcept
-	{
-		::operator delete(ptr);
-	}
 };

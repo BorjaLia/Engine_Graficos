@@ -38,6 +38,17 @@ void GameplayScene::Setup()
 		player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
 		player->SetScale(math::Vector3(5.0f, 5.0f, 1.0f));
 		player->SetBounds(engine::Bounds(player->GetScale()));
+
+		std::vector<Bullet*> playerBullets;
+
+		for (int i = 0; i < 5; i++)
+		{
+			Bullet* bullet = CreateEntity<Bullet>();
+			bullet->SetTag("PlayerBullet");
+			playerBullets.push_back(bullet);
+		}
+
+		player->LoadBullets(playerBullets);
 	}
 
 	{

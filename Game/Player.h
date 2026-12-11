@@ -12,6 +12,8 @@ public:
 	void Initialize() override;
 	void Update() override;
 
+	void OnTrigger(engine::Entity2D* other) override;
+
 protected:
 
 	void CaptureInputs() override;

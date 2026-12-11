@@ -67,8 +67,6 @@ void Tank::Update()
 
 	lastDir = dir;
 
-	if (dir != math::Vector3::zero()) lookingDir = dir;
-
 	CaptureInputs();
 
 	Move();
@@ -77,21 +75,14 @@ void Tank::Update()
 
 	UpdateCurrentAnimation();
 
-	UpdateBullets();
-}
-
-void Tank::Draw()
-{
-	DrawBullets();
-
-	Sprite::Draw();
+	//UpdateBullets();
 }
 
 void Tank::OnCollision(engine::Entity2D* other)
 {
 	if (!other) return;
 
-	if (other->CompareTag("Wall") || other->CompareTag("Tile"))
+	if (other->CompareTag("Wall") || other->CompareTag("BreakableWall") || other->CompareTag("Tile"))
 	{
 		ResolveWallCollision(other);
 		return;
@@ -111,6 +102,14 @@ void Tank::AddAnimation(const engine::Animation& animation)
 	animations.push_back(animation);
 }
 
+void Tank::LoadBullets(std::vector<Bullet*> bullets)
+{
+	for (Bullet* b : bullets)
+	{
+		this->bullets.push_back(b);
+	}
+}
+
 void Tank::UpdateCurrentAnimation()
 {
 	if (!isMoving && wasMoving)
@@ -124,6 +123,8 @@ void Tank::UpdateCurrentAnimation()
 	}
 
 	if (!(dir != lastDir))return;
+
+	if (dir != math::Vector3::zero())lookingDir = dir;
 
 	if (dir.y > 0) // up
 	{
@@ -140,22 +141,6 @@ void Tank::UpdateCurrentAnimation()
 	if (dir.x > 0) // right
 	{
 		SetAnimation(animations[3]);
-	}
-}
-
-void Tank::UpdateBullets()
-{
-	for (Bullet& b : bullets)
-	{
-		b.Update();
-	}
-}
-
-void Tank::DrawBullets()
-{
-	for (Bullet& b : bullets)
-	{
-		b.Draw();
 	}
 }
 
@@ -186,9 +171,9 @@ void Tank::Shoot()
 	currentShootingCooldown = maxShootingCooldown;
 	shotQueued = false;
 
-	Bullet& bullet = GetNextBullet();
+	Bullet* bullet = GetNextBullet();
 
-	bullet.Shoot(GetPosition(), lookingDir);
+	bullet->Shoot(GetPosition(), lookingDir);
 }
 
 void Tank::ResolveWallCollision(engine::Entity2D* wall)
@@ -252,18 +237,16 @@ void Tank::ResolveWallCollision(engine::Entity2D* wall)
 	this->SetPosition(myPos);
 }
 
-Bullet& Tank::GetNextBullet()
+Bullet* Tank::GetNextBullet()
 {
 	for (int i = 0; i < bullets.size(); i++)
 	{
-		if (!bullets[i].isActive) return bullets[i];
+		if (!bullets[i]->IsActive()) return bullets[i];
 	}
 
-	std::cout << "No inactive bullet, creating new" << std::endl;
+	std::cout << "No inactive bullet!" << std::endl;
 
-	Bullet newBullet;
-	newBullet.Initialize();
-	bullets.push_back(newBullet);
+	bullets.front()->Disable();
 
-	return bullets.back();
+	return bullets.front();
 }

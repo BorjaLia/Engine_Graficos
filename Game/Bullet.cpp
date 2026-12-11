@@ -42,6 +42,10 @@ void Bullet::Initialize()
 		anim.AddFrame(math::Rect(math::Vector2(90.0f, 102.0f), math::Vector2(4.0f, 3.0f)), texture.GetSize());
 		AddAnimation(anim);
 	}
+
+	if(GetTag() == "") SetTag("Bullet");
+
+	Disable();
 }
 
 void Bullet::Update()
@@ -70,7 +74,12 @@ void Bullet::AddAnimation(const engine::Animation& animation)
 
 void Bullet::OnTrigger(engine::Entity2D* other)
 {
-	Disable();
+	if (other->CompareTag("BreakableWall") || other->CompareTag("Enemy") || other->CompareTag("Wall"))
+	{
+		Disable();
+
+		std::cout << "Bullet detected: " << other->GetTag() << std::endl;
+	}
 }
 
 void Bullet::Shoot(math::Vector2 pos, math::Vector2 dir)
@@ -80,6 +89,7 @@ void Bullet::Shoot(math::Vector2 pos, math::Vector2 dir)
 	SetCollisionType(engine::CollisionType::Trigger);
 
 	SetPosition(pos);
+	SetBounds(GetScale());
 
 	this->dir = dir;
 
