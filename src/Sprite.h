@@ -34,23 +34,30 @@ namespace engine
 		void SetTexture(Texture& texture);
 		Texture& GetTexture() { return *texture; };
 
-		void FlipX() { isFlippedX = !isFlippedX; }
-		void FlipY() { isFlippedY = !isFlippedY; }
+		void FlipX();
+		void FlipY();
 
-		void SetFlipX(bool flipped) { isFlippedX = flipped; }
-		void SetFlipY(bool flipped) { isFlippedY = flipped; }
+		void SetFlipX(bool flipped);
+		void SetFlipY(bool flipped);
 
-		bool GetFlipX() { return isFlippedX; }
-		bool GetFlipY() { return isFlippedY; }
+		bool GetFlipX() const { return isFlippedX; }
+		bool GetFlipY() const { return isFlippedY; }
+
+		void SetPreserveFrameAspectRatio(bool preserve);
+		bool GetPreserveFrameAspectRatio() const { return preserveFrameAspectRatio; }
 
 		void Start() override;
 		void Update() override;
 		void Draw() override;
 
 	private:
+		void ApplyFrame(int frameIndex);
+		void ResetQuadGeometry();
+
 		Texture* texture = nullptr;
 
 		bool isFlippedX = false;
 		bool isFlippedY = false;
+		bool preserveFrameAspectRatio = true;
 	};
 }

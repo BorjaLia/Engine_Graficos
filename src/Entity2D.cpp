@@ -59,6 +59,7 @@ void engine::Entity2D::SetIndex(std::vector<int> indices)
 
 void engine::Entity2D::UpdateBufferData()
 {
+	if (vbo == 0) return;
 	renderer->UpdateBuffers(vertices, &vbo);
 }
 

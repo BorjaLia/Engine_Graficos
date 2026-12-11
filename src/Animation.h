@@ -20,8 +20,9 @@ namespace engine
 		~Animation();
 
 		void SetName(std::string newName);
-		void SetLength(float lenght);
+		void SetLength(float length);
 		void SetSpeed(float speed);
+		void SetReferenceHeight(float height);
 
 		void Update();
 
@@ -29,21 +30,27 @@ namespace engine
 		void AddFrames(math::Rect rect, math::Vector2 textureSize, int framesAmount);
 		void AddFrames(math::Rect rect, math::Vector2 textureSize, math::Vector2 framesAmount);
 
-		int CurrentFrame();
+		int CurrentFrame() const;
+		float GetReferenceHeight() const;
 
 		std::vector<Frame>& GetFrames();
+		const std::vector<Frame>& GetFrames() const;
 
 	private:
 
+		void UpdateFrameLength();
+
 		std::string name = "NULL";
 
-		float currentFrame = 0.0f;
+		int currentFrame = 0;
 		float currentTime = 0.0f;
 
 		float frameLength = 0.0f;
 		float animLength = 0.0f;
 
 		float speed = 1.0f;
+		float referenceHeight = 0.0f;
+		bool hasCustomReferenceHeight = false;
 
 		std::vector<Frame> frames;
 	};
