@@ -13,18 +13,19 @@ engine::CollisionManager* engine::CollisionManager::Get()
 
 void engine::CollisionManager::Initialize(std::vector<engine::Entity*>* entities)
 {
+
 }
 
 void engine::CollisionManager::Update()
 {
 	if (entities == nullptr) return;
-	if (entities->size() == 0) return;
+	if (entities->size() < 2) return;
 
 	for (int i = 0; i < entities->size() - 1; i++)
 	{
 		Entity2D& a = *(*entities)[i];
 
-		for (int j = i + 1; i < entities->size(); i++)
+		for (int j = i + 1; j < entities->size(); j++)
 		{
 			Entity2D& b = *(*entities)[j];
 

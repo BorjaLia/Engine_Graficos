@@ -1,6 +1,7 @@
 #include "Sprite.h"
 
 #include "ResourceManager.h"
+#include "TileMap.h"
 
 engine::Sprite::Sprite():
 	currentFrame(0),
@@ -75,20 +76,143 @@ void engine::Sprite::SetTexture(engine::Texture& texture)
 	this->texture = &texture;
 }
 
+void engine::Sprite::FlipX()
+{
+	SetFlipX(!isFlippedX);
+}
+
+void engine::Sprite::FlipY()
+{
+	SetFlipY(!isFlippedY);
+}
+
+void engine::Sprite::SetFlipX(bool flipped)
+{
+	if (isFlippedX == flipped) return;
+
+	isFlippedX = flipped;
+	previousFrame = -1;
+
+	if (!animation.GetFrames().empty() && vbo != 0)
+	{
+		ApplyFrame(currentFrame);
+		previousFrame = currentFrame;
+	}
+}
+
+void engine::Sprite::SetFlipY(bool flipped)
+{
+	if (isFlippedY == flipped) return;
+
+	isFlippedY = flipped;
+	previousFrame = -1;
+
+	if (!animation.GetFrames().empty() && vbo != 0)
+	{
+		ApplyFrame(currentFrame);
+		previousFrame = currentFrame;
+	}
+}
+
 void engine::Sprite::SetAnimation(const Animation& animation)
 {
 	this->animation = animation;
+	currentFrame = this->animation.CurrentFrame();
 	previousFrame = -1;
+
+	if (!this->animation.GetFrames().empty() && vbo != 0)
+	{
+		ApplyFrame(currentFrame);
+		previousFrame = currentFrame;
+	}
 }
 
 void engine::Sprite::ClearAnimation()
 {
 	this->animation = Animation();
+	currentFrame = 0;
+	previousFrame = -1;
+	ResetQuadGeometry();
+}
+
+void engine::Sprite::SetPreserveFrameAspectRatio(bool preserve)
+{
+	if (preserveFrameAspectRatio == preserve) return;
+
+	preserveFrameAspectRatio = preserve;
+	previousFrame = -1;
+
+	if (!animation.GetFrames().empty() && vbo != 0)
+	{
+		ApplyFrame(currentFrame);
+		previousFrame = currentFrame;
+	}
+}
+
+void engine::Sprite::ApplyFrame(int frameIndex)
+{
+	const auto& frames = animation.GetFrames();
+	if (frames.empty() || vertices.size() < 4) return;
+
+	if (frameIndex < 0) frameIndex = 0;
+	if (frameIndex >= static_cast<int>(frames.size())) frameIndex = static_cast<int>(frames.size()) - 1;
+
+	const Frame& frame = frames[frameIndex];
+
+	if (preserveFrameAspectRatio && frame.size.x > 0.0f && frame.size.y > 0.0f)
+	{
+		float refHeight = animation.GetReferenceHeight();
+		if (refHeight <= 0.0f) refHeight = frame.size.y;
+
+		const float halfWidth = 0.5f * (frame.size.x / refHeight);
+		const float halfHeight = 0.5f * (frame.size.y / refHeight);
+
+		vertices[0].pos = math::Vector3(-halfWidth, -halfHeight, 0.0f);
+		vertices[1].pos = math::Vector3(-halfWidth,  halfHeight, 0.0f);
+		vertices[2].pos = math::Vector3( halfWidth,  halfHeight, 0.0f);
+		vertices[3].pos = math::Vector3( halfWidth, -halfHeight, 0.0f);
+	}
+	else
+	{
+		vertices[0].pos = math::Vector3(-0.5f, -0.5f, 0.0f);
+		vertices[1].pos = math::Vector3(-0.5f,  0.5f, 0.0f);
+		vertices[2].pos = math::Vector3( 0.5f,  0.5f, 0.0f);
+		vertices[3].pos = math::Vector3( 0.5f, -0.5f, 0.0f);
+	}
+
+	const math::UVCoords* uvs = frame.uvCoords;
+
+	SetTextureCoordinates(
+		(isFlippedX ? uvs[3].u : uvs[0].u), (isFlippedY ? uvs[1].v : uvs[0].v),
+		(isFlippedX ? uvs[2].u : uvs[1].u), (isFlippedY ? uvs[0].v : uvs[1].v),
+		(isFlippedX ? uvs[1].u : uvs[2].u), (isFlippedY ? uvs[3].v : uvs[2].v),
+		(isFlippedX ? uvs[0].u : uvs[3].u), (isFlippedY ? uvs[2].v : uvs[3].v));
+}
+
+void engine::Sprite::ResetQuadGeometry()
+{
+	if (vertices.size() < 4) return;
+
+	vertices[0].pos = math::Vector3(-0.5f, -0.5f, 0.0f);
+	vertices[1].pos = math::Vector3(-0.5f,  0.5f, 0.0f);
+	vertices[2].pos = math::Vector3( 0.5f,  0.5f, 0.0f);
+	vertices[3].pos = math::Vector3( 0.5f, -0.5f, 0.0f);
+
+	SetTextureCoordinates(
+		0.0f, 0.0f,
+		0.0f, 1.0f,
+		1.0f, 1.0f,
+		1.0f, 0.0f);
 }
 
 void engine::Sprite::Start()
 {
-
+	if (!animation.GetFrames().empty() && vbo != 0 && previousFrame == -1)
+	{
+		currentFrame = animation.CurrentFrame();
+		ApplyFrame(currentFrame);
+		previousFrame = currentFrame;
+	}
 }
 
 void engine::Sprite::Update()
@@ -101,14 +225,7 @@ void engine::Sprite::Update()
 
 	if (currentFrame != previousFrame)
 	{
-		math::UVCoords* uvs = animation.GetFrames()[currentFrame].uvCoords;
-
-		SetTextureCoordinates(
-			(isFlippedX ? uvs[3].u : uvs[0].u), (isFlippedY ? uvs[1].v : uvs[0].v),
-			(isFlippedX ? uvs[2].u : uvs[1].u), (isFlippedY ? uvs[0].v : uvs[1].v),
-			(isFlippedX ? uvs[1].u : uvs[2].u), (isFlippedY ? uvs[3].v : uvs[2].v),
-			(isFlippedX ? uvs[0].u : uvs[3].u), (isFlippedY ? uvs[2].v : uvs[3].v));
-
+		ApplyFrame(currentFrame);
 		previousFrame = currentFrame;
 	}
 }

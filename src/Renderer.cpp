@@ -36,7 +36,7 @@ void engine::Renderer::Update()
 	glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void engine::Renderer::Draw(unsigned int& vao, unsigned int& ibo, glm::mat4 trs, Material* material, int glDrawType)
+void engine::Renderer::Draw(unsigned int& vao, unsigned int& ibo, int indexCount, glm::mat4 trs, Material* material, int glDrawType)
 {
 	if (material)
 	{
@@ -45,9 +45,10 @@ void engine::Renderer::Draw(unsigned int& vao, unsigned int& ibo, glm::mat4 trs,
 		material->GetShader()->SetUniform("u_View", view);
 		material->GetShader()->SetUniform("u_Proj", proj);
 	}
+
 	glBindVertexArray(vao);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
-	glDrawElements(glDrawType, 6, GL_UNSIGNED_INT, nullptr);
+	glDrawElements(glDrawType, indexCount, GL_UNSIGNED_INT, nullptr);
 }
 
 int engine::Renderer::Shutdown()

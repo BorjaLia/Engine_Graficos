@@ -43,11 +43,49 @@ namespace math
 			}
 		}
 
+		float Mangnitude()
+		{
+			return std::sqrtf((x * x) + (y * y));
+		}
+
+		float MangnitudeSquared()
+		{
+			return (x * x) + (y * y);
+		}
+
 		math::Vector2 Normalized()
 		{
 			math::Vector2 v = *this;
 			v.Normalize();
 			return v;
+		}
+
+		math::Vector2 AsPolarFromCartesianRad()
+		{
+			Vector2 polar;
+			polar.x = this->Mangnitude();
+			polar.y = std::atan2f(y,x);
+
+			return polar;
+		}
+
+		void CartesianToPolarRad()
+		{
+			*this = this->AsPolarFromCartesianRad();
+		}
+
+		math::Vector2 AsCartesianFromPolarRad()
+		{
+			Vector2 cartesian;
+			cartesian.x = x * std::cosf(y);
+			cartesian.y = x * std::sinf(y);
+		
+			return cartesian;
+		}
+
+		void PolarToCartesianRad()
+		{
+			*this = this->AsCartesianFromPolarRad();
 		}
 
 		Vector2 operator-()

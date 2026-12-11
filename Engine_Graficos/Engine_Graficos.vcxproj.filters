@@ -28,6 +28,9 @@
     <Filter Include="File">
       <UniqueIdentifier>{9e9ab230-2728-4e4d-97cf-9f629b3017ae}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Renderer\Shader">
+      <UniqueIdentifier>{4ead4e2f-b45f-4e7f-ab35-cd2bae619d2e}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Math\Vector2">
       <UniqueIdentifier>{efa3ccec-50e1-40b7-8eef-10a3f21d8d8d}</UniqueIdentifier>
     </Filter>
@@ -43,6 +46,9 @@
     </Filter>
     <Filter Include="Input">
       <UniqueIdentifier>{ac024910-d6e3-4d9d-98d8-7fb02f0403f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Texture">
+      <UniqueIdentifier>{593293d6-1e73-4e32-91e3-6222e42bf466}</UniqueIdentifier>
     </Filter>
     <Filter Include="External">
       <UniqueIdentifier>{44658081-f855-4bec-958d-34eafd7e1600}</UniqueIdentifier>
@@ -89,11 +95,20 @@
     <Filter Include="Entity\Entity2D\Material">
       <UniqueIdentifier>{933828d4-8944-42f5-82d0-1ab6ebf26112}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Entity\Entity2D\Shader">
-      <UniqueIdentifier>{4ead4e2f-b45f-4e7f-ab35-cd2bae619d2e}</UniqueIdentifier>
+    <Filter Include="Entity\Entity2D\Shape\Square">
+      <UniqueIdentifier>{967155b7-5cbf-453b-863d-32875508fea1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Entity\Entity2D\Texture">
-      <UniqueIdentifier>{593293d6-1e73-4e32-91e3-6222e42bf466}</UniqueIdentifier>
+    <Filter Include="Entity\Entity2D\Shape\Triangle">
+      <UniqueIdentifier>{39e75a41-fe76-4b73-a5a4-7b6695969ce5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Entity2D\Shape\RegularPolygon">
+      <UniqueIdentifier>{749f8129-f9e6-4ef1-8a07-4a8239c58f67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Entity2D\Shape\Polygon">
+      <UniqueIdentifier>{4d7d9263-2b00-42f2-86f1-9f61c3ba900e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Entity2D\TileMap">
+      <UniqueIdentifier>{3f61c62e-73bc-4873-990a-bf7b6eecc4ef}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -119,7 +134,7 @@
       <Filter>File</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Shader.cpp">
-      <Filter>Entity\Entity2D\Shader</Filter>
+      <Filter>Renderer\Shader</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Input.cpp">
       <Filter>Input</Filter>
@@ -134,7 +149,7 @@
       <Filter>External\stb</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Texture.cpp">
-      <Filter>Entity\Entity2D\Texture</Filter>
+      <Filter>Renderer\Texture</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Material.cpp">
       <Filter>Entity\Entity2D\Material</Filter>
@@ -163,6 +178,24 @@
     <ClCompile Include="..\src\ResourceManager.cpp">
       <Filter>Utils\ResourceManager</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\Triangle.cpp">
+      <Filter>Entity\Entity2D\Shape\Triangle</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Square.cpp">
+      <Filter>Entity\Entity2D\Shape\Square</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\RegularPolygon.cpp">
+      <Filter>Entity\Entity2D\Shape\RegularPolygon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Polygon.cpp">
+      <Filter>Entity\Entity2D\Shape\Polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\TileMap.cpp">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Tile.cpp">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\BaseGame.h">
@@ -190,7 +223,7 @@
       <Filter>File</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Shader.h">
-      <Filter>Entity\Entity2D\Shader</Filter>
+      <Filter>Renderer\Shader</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Vector2.h">
       <Filter>Math\Vector2</Filter>
@@ -214,7 +247,7 @@
       <Filter>External\stb</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Texture.h">
-      <Filter>Entity\Entity2D\Texture</Filter>
+      <Filter>Renderer\Texture</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Material.h">
       <Filter>Entity\Entity2D\Material</Filter>
@@ -260,6 +293,24 @@
     </ClInclude>
     <ClInclude Include="..\src\ResourceManager.h">
       <Filter>Utils\ResourceManager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Triangle.h">
+      <Filter>Entity\Entity2D\Shape\Triangle</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Square.h">
+      <Filter>Entity\Entity2D\Shape\Square</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\RegularPolygon.h">
+      <Filter>Entity\Entity2D\Shape\RegularPolygon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Polygon.h">
+      <Filter>Entity\Entity2D\Shape\Polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\TileMap.h">
+      <Filter>Entity\Entity2D\TileMap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Tile.h">
+      <Filter>Entity\Entity2D\TileMap</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
