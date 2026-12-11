@@ -25,12 +25,12 @@ void engine::BaseGame::Run()
 		input->Update();
 		renderer->Update();
 
-		collisionManager->Update();
-
 		for (Entity* e : entities)
 		{
 			e->Update();
 		}
+
+		collisionManager->Update();
 
 		for (Entity* e : entities)
 		{
