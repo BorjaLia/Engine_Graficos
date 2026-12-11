@@ -1,16 +1,12 @@
 #include "Tile.h"
 
 engine::Tile::Tile()
-	: id(0),
-	baseTint(utils::Color::White()),
-	isColliding(false)
+	: baseTint(utils::Color::White()),
+	isColliding(false),
+	id(0)
 {
 	SetCollisionType(CollisionType::None);
 	SetTag("Tile");
-}
-
-engine::Tile::~Tile()
-{
 }
 
 void engine::Tile::Update()
@@ -44,14 +40,4 @@ void engine::Tile::OnCollision(Entity2D* other)
 void engine::Tile::OnTrigger(Entity2D* other)
 {
 	MarkColliding();
-}
-
-unsigned int engine::Tile::GetId()
-{
-	return id;
-}
-
-void engine::Tile::SetId(unsigned int id)
-{
-	this->id = id;
 }
