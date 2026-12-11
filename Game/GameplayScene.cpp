@@ -13,10 +13,11 @@ void GameplayScene::Setup()
 
 	//Add samus to the scene list
 	Samus* samus = CreateEntity<Samus>();
+	samus->SetPreserveFrameAspectRatio(true);
 
 	samus->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
 	samus->SetScale(math::Vector3(20.0f, 20.0f, 1.0f));
-	samus->SetBounds(engine::Bounds(samus->GetScale() * 2.0f));
+
 
 	//Load the texture with ResourceManager
 	engine::Texture& samusTexture = engine::ResourceManager::Get()->GetTexture("res/assets/MetroidZeroSpriteSheet.png");
@@ -49,7 +50,6 @@ void GameplayScene::Setup()
 
 	chozoStatue->SetPosition(math::Vector3(50.0f, 0.0f, 0.0f));
 	chozoStatue->SetScale(math::Vector3(20.0f, 20.0f, 1.0f));
-	chozoStatue->SetBounds(engine::Bounds(chozoStatue->GetScale() * 2.0f));
 
 	//Load the texture with ResourceManager
 	engine::Texture& chozoStatueTexture = engine::ResourceManager::Get()->GetTexture("res/assets/ChozoStatues.png");
@@ -75,8 +75,7 @@ void GameplayScene::Setup()
 	MagentaFilter* magentaFilter = CreateEntity<MagentaFilter>();
 
 	magentaFilter->SetPosition(math::Vector3(0.0f, 0.0f, 0.0f));
-	magentaFilter->SetScale(math::Vector3(100.0f, 100.0f, 1.0f));
-	magentaFilter->SetBounds(engine::Bounds(magentaFilter->GetScale() * 2.0f));
+	magentaFilter->SetScale(math::Vector3(10.0f, 10.0f, 1.0f));
 
 
 #pragma endregion

@@ -15,6 +15,7 @@ MagentaFilter::~MagentaFilter()
 void MagentaFilter::Start()
 {
 	SetTint(color);
+	engine::Shape::Start();
 }
 
 void MagentaFilter::Update()
@@ -27,4 +28,6 @@ void MagentaFilter::Update()
 	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Right)) dir.x += 1.0f;
 
 	this->SetPosition(this->GetPosition() + (dir * moveSpeed * engine::Time::GetDeltaTime()));
+
+	engine:Shape::Update();
 }

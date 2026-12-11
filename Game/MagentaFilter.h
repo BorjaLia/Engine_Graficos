@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Shape.h"
+#include "Square.h"
 
 #include "Color.h"
 
-class MagentaFilter : public engine::Shape
+class MagentaFilter : public engine::Square
 {
 public:
 	MagentaFilter();
