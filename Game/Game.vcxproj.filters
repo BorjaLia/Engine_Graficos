@@ -26,6 +26,9 @@
     <Filter Include="Objects\Tank">
       <UniqueIdentifier>{14b4b7ef-4128-43c4-9bc0-6f7c193bc953}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Objects\Tank\Bullet">
+      <UniqueIdentifier>{a2914f04-fe79-4d9c-ba70-4704bc1579dd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game.h">
@@ -51,6 +54,9 @@
     </ClInclude>
     <ClInclude Include="Tank.h">
       <Filter>Objects\Tank</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>Objects\Tank\Bullet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -80,6 +86,9 @@
     </ClCompile>
     <ClCompile Include="Tank.cpp">
       <Filter>Objects\Tank</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Objects\Tank\Bullet</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

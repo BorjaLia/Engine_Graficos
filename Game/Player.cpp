@@ -14,6 +14,8 @@ Player::~Player()
 void Player::Initialize()
 {
 	Tank::Initialize();
+
+	SetTag("Player");
 }
 
 void Player::Update()
@@ -27,8 +29,8 @@ void Player::Update()
 
 void Player::CaptureInputs()
 {
-	if (engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space) ||
-		engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::ButtonLeft))
+	if ((engine::Input::Get()->IsKeyPressed(engine::KeyCode::Space) ||
+		engine::Input::Get()->IsMouseButtonPressed(engine::MouseCode::ButtonLeft)))
 	{
 		shotQueued = true;
 	}

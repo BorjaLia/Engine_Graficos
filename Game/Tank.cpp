@@ -1,7 +1,6 @@
 #include "Tank.h"
 
 #include "ResourceManager.h"
-#include "Player.h"
 
 Tank::Tank()
 {
@@ -68,11 +67,24 @@ void Tank::Update()
 
 	lastDir = dir;
 
+	if (dir != math::Vector3::zero()) lookingDir = dir;
+
 	CaptureInputs();
 
 	Move();
 
+	Shoot();
+
 	UpdateCurrentAnimation();
+
+	UpdateBullets();
+}
+
+void Tank::Draw()
+{
+	DrawBullets();
+
+	Sprite::Draw();
 }
 
 void Tank::OnCollision(engine::Entity2D* other)
@@ -83,6 +95,14 @@ void Tank::OnCollision(engine::Entity2D* other)
 	{
 		ResolveWallCollision(other);
 		return;
+	}
+}
+
+void Tank::OnTrigger(engine::Entity2D* other)
+{
+	if (other->CompareTag("Bullet"))
+	{
+		std::cout << "TANK HAS BEEN HIT!!!!!!!!!!!" << std::endl;
 	}
 }
 
@@ -123,6 +143,22 @@ void Tank::UpdateCurrentAnimation()
 	}
 }
 
+void Tank::UpdateBullets()
+{
+	for (Bullet& b : bullets)
+	{
+		b.Update();
+	}
+}
+
+void Tank::DrawBullets()
+{
+	for (Bullet& b : bullets)
+	{
+		b.Draw();
+	}
+}
+
 void Tank::CaptureInputs()
 {
 	if (dir.x != 0 && dir.y != 0) dir.y = 0;
@@ -134,6 +170,25 @@ void Tank::CaptureInputs()
 void Tank::Move()
 {
 	this->SetPosition(this->GetPosition() + (dir * moveSpeed * engine::Time::GetDeltaTime()));
+}
+
+void Tank::Shoot()
+{
+	if (currentShootingCooldown > 0.0f)
+	{
+		currentShootingCooldown -= engine::Time::GetDeltaTime();
+		if (currentShootingCooldown < 0.0f) currentShootingCooldown = 0.0f;
+		return;
+	}
+
+	if (!shotQueued) return;
+
+	currentShootingCooldown = maxShootingCooldown;
+	shotQueued = false;
+
+	Bullet& bullet = GetNextBullet();
+
+	bullet.Shoot(GetPosition(), lookingDir);
 }
 
 void Tank::ResolveWallCollision(engine::Entity2D* wall)
@@ -195,4 +250,20 @@ void Tank::ResolveWallCollision(engine::Entity2D* wall)
 	}
 
 	this->SetPosition(myPos);
+}
+
+Bullet& Tank::GetNextBullet()
+{
+	for (int i = 0; i < bullets.size(); i++)
+	{
+		if (!bullets[i].isActive) return bullets[i];
+	}
+
+	std::cout << "No inactive bullet, creating new" << std::endl;
+
+	Bullet newBullet;
+	newBullet.Initialize();
+	bullets.push_back(newBullet);
+
+	return bullets.back();
 }

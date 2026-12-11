@@ -33,8 +33,6 @@ void GameplayScene::Setup()
 	{
 		Player* player = CreateEntity<Player>();
 
-		player->SetTag("Player");
-
 		player->SetTankColor(Tank::TankColor::Yellow);
 
 		player->SetPosition(math::Vector3(-10.0f, 0.0f, 0.0f));
