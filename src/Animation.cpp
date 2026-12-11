@@ -1,24 +1,32 @@
 #include "Animation.h"
 
+#include <cmath>
+#include <iostream>
+
 engine::Animation::Animation() :
-	name(name),
-	currentTime(0),
+	name("NULL"),
 	currentFrame(0),
+	currentTime(0.0f),
 	frameLength(1.0f),
 	animLength(1.0f),
-	speed(1.0f)
+	speed(1.0f),
+	referenceHeight(0.0f),
+	hasCustomReferenceHeight(false)
 {
 }
 
 engine::Animation::Animation(float length, std::string name) :
 	name(name),
-	currentTime(0),
 	currentFrame(0),
+	currentTime(0.0f),
 	frameLength(length),
 	animLength(length),
-	speed(1.0f)
+	speed(1.0f),
+	referenceHeight(0.0f),
+	hasCustomReferenceHeight(false)
 {
 }
+
 engine::Animation::~Animation(void) {}
 
 void engine::Animation::SetName(std::string newName)
@@ -26,32 +34,100 @@ void engine::Animation::SetName(std::string newName)
 	name = newName;
 }
 
-void engine::Animation::SetLength(float lenght)
+void engine::Animation::SetLength(float length)
 {
-	animLength = lenght;
-	frameLength = animLength / frames.size();
+	if (length <= 0.0f)
+	{
+		std::cout << "Animation length must be positive!" << std::endl;
+		return;
+	}
+
+	animLength = length;
+	UpdateFrameLength();
 }
 
 void engine::Animation::SetSpeed(float speed)
 {
+	if (speed <= 0.0f)
+	{
+		std::cout << "Animation speed must be positive!" << std::endl;
+		return;
+	}
+
 	this->speed = speed;
-	frameLength = (animLength / speed) / frames.size();
+	UpdateFrameLength();
+}
+
+void engine::Animation::SetReferenceHeight(float height)
+{
+	if (height <= 0.0f)
+	{
+		hasCustomReferenceHeight = false;
+		referenceHeight = 0.0f;
+		for (const Frame& frame : frames)
+		{
+			if (frame.size.y > referenceHeight)
+			{
+				referenceHeight = frame.size.y;
+			}
+		}
+		return;
+	}
+
+	referenceHeight = height;
+	hasCustomReferenceHeight = true;
+}
+
+void engine::Animation::UpdateFrameLength()
+{
+	if (frames.empty() || animLength <= 0.0f || speed <= 0.0f)
+	{
+		frameLength = 0.0f;
+		return;
+	}
+
+	frameLength = (animLength / speed) / static_cast<float>(frames.size());
 }
 
 void engine::Animation::Update()
 {
-	currentTime += Time::GetDeltaTime();
-
-	while (currentTime > animLength / speed)
+	if (frames.empty() || animLength <= 0.0f || speed <= 0.0f || frameLength <= 0.0f)
 	{
-		currentTime -= animLength / speed;
+		currentFrame = 0;
+		return;
 	}
 
-	currentFrame = static_cast<int>(currentTime / frameLength);
+	const float totalDuration = animLength / speed;
+	currentTime += static_cast<float>(Time::GetDeltaTime());
+
+	if (currentTime >= totalDuration)
+	{
+		currentTime = std::fmod(currentTime, totalDuration);
+	}
+
+	int frameIndex = static_cast<int>(currentTime / frameLength);
+	const int maxIndex = static_cast<int>(frames.size()) - 1;
+
+	if (frameIndex < 0) frameIndex = 0;
+	if (frameIndex > maxIndex) frameIndex = maxIndex;
+
+	currentFrame = frameIndex;
 }
 
 void engine::Animation::AddFrame(math::Rect rect, math::Vector2 textureSize)
 {
+	if (textureSize.x <= 0.0f || textureSize.y <= 0.0f)
+	{
+		std::cout << "Texture size must be positive!" << std::endl;
+		return;
+	}
+
+	if (rect.size.x <= 0.0f || rect.size.y <= 0.0f)
+	{
+		std::cout << "Frame rect size must be positive!" << std::endl;
+		return;
+	}
+
 	Frame frame;
 
 	math::Vector2 texMin = { 0.0f, 0.0f };
@@ -76,9 +152,16 @@ void engine::Animation::AddFrame(math::Rect rect, math::Vector2 textureSize)
 	frame.uvCoords[3].u = bottomRight.x;
 	frame.uvCoords[3].v = bottomRight.y;
 
+	frame.size = rect.size;
+
 	frames.push_back(frame);
 
-	frameLength = (animLength / speed) / frames.size();
+	if (!hasCustomReferenceHeight && rect.size.y > referenceHeight)
+	{
+		referenceHeight = rect.size.y;
+	}
+
+	UpdateFrameLength();
 
 	if (frameLength <= 0.0f)
 	{
@@ -94,14 +177,26 @@ void engine::Animation::AddFrames(math::Rect rect, math::Vector2 textureSize, in
 		return;
 	}
 
+	if (textureSize.x <= 0.0f || textureSize.y <= 0.0f)
+	{
+		std::cout << "Texture size must be positive!" << std::endl;
+		return;
+	}
+
+	if (rect.size.x <= 0.0f || rect.size.y <= 0.0f)
+	{
+		std::cout << "Frame rect size must be positive!" << std::endl;
+		return;
+	}
+
 	if (framesAmount == 1) return AddFrame(rect, textureSize);
 
 	math::Rect frameRect = rect;
-	frameRect.size.x = rect.size.x / framesAmount;
+	frameRect.size.x = rect.size.x / static_cast<float>(framesAmount);
 
 	for (int i = 0; i < framesAmount; i++)
 	{
-		frameRect.pos.x = rect.pos.x + frameRect.size.x * i;
+		frameRect.pos.x = rect.pos.x + frameRect.size.x * static_cast<float>(i);
 		AddFrame(frameRect, textureSize);
 	}
 
@@ -110,21 +205,36 @@ void engine::Animation::AddFrames(math::Rect rect, math::Vector2 textureSize, in
 
 void engine::Animation::AddFrames(math::Rect rect, math::Vector2 textureSize, math::Vector2 framesAmount)
 {
-	if (framesAmount.x <= 0 || framesAmount.y <= 0)
+	const int cols = static_cast<int>(framesAmount.x);
+	const int rows = static_cast<int>(framesAmount.y);
+
+	if (cols <= 0 || rows <= 0)
 	{
 		std::cout << "Cant load null frames!" << std::endl;
 		return;
 	}
 
-	if (framesAmount.x == 1 && framesAmount.y == 1) return AddFrame(rect, textureSize);
+	if (textureSize.x <= 0.0f || textureSize.y <= 0.0f)
+	{
+		std::cout << "Texture size must be positive!" << std::endl;
+		return;
+	}
+
+	if (rect.size.x <= 0.0f || rect.size.y <= 0.0f)
+	{
+		std::cout << "Frame rect size must be positive!" << std::endl;
+		return;
+	}
+
+	if (cols == 1 && rows == 1) return AddFrame(rect, textureSize);
 
 	math::Rect rowRect = rect;
-	rowRect.size.y = rect.size.y / framesAmount.y;
+	rowRect.size.y = rect.size.y / static_cast<float>(rows);
 
-	for (int i = 0; i < framesAmount.y; i++)
+	for (int i = 0; i < rows; i++)
 	{
-		rowRect.pos.y = rect.pos.y + rowRect.size.y * i;
-		AddFrames(rowRect, textureSize, static_cast<int>(framesAmount.x));
+		rowRect.pos.y = rect.pos.y + rowRect.size.y * static_cast<float>(i);
+		AddFrames(rowRect, textureSize, cols);
 	}
 
 	return;
@@ -135,7 +245,17 @@ std::vector<engine::Frame>& engine::Animation::GetFrames()
 	return frames;
 }
 
-int engine::Animation::CurrentFrame()
+const std::vector<engine::Frame>& engine::Animation::GetFrames() const
+{
+	return frames;
+}
+
+int engine::Animation::CurrentFrame() const
 {
 	return currentFrame;
+}
+
+float engine::Animation::GetReferenceHeight() const
+{
+	return referenceHeight;
 }

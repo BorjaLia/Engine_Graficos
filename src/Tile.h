@@ -54,7 +54,5 @@ namespace engine
 		{
 			::operator delete[](ptr);
 		}
-
 	};
-
 }
